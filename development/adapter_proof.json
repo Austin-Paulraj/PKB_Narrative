@@ -1,0 +1,23 @@
+{
+  "proven": false,
+  "backfill_unlocked": true,
+  "shell": false,
+  "force": false,
+  "yolo": false,
+  "sdk": {
+    "installed": "cursor-sdk==1.6.0",
+    "python": "3.12.6",
+    "tools": [],
+    "bridge": "failed",
+    "reason": "WinError 10038"
+  },
+  "cli": {
+    "version": "2026.12.15-99da7c2",
+    "mode": "ask",
+    "sandbox": "unavailable_on_windows",
+    "force": false,
+    "yolo": false,
+    "workspace": "empty_temp",
+    "backfill_route": "ask_mode_chunk_in_prompt"
+  }
+}

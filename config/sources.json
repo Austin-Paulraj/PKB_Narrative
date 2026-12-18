@@ -1,0 +1,30 @@
+{
+  "pdj_root": "tier_1/Austin_PKB_Copy/Development Journal Folder/Project Dev Pages",
+  "charter_files": [
+    "tier_1/Agent_Operative_KB/Agent.md",
+    "tier_1/Agent_Operative_KB/Agent_Operative_KB_root.md",
+    "tier_1/Agent_Ingestion_KB/Agent.md"
+  ],
+  "tier2_root": "tier_2",
+  "exclude_dir_names": [
+    ".obsidian",
+    "temp",
+    "step0_raw",
+    "data",
+    "views",
+    "Food",
+    "Indecies",
+    "__pycache__",
+    ".venv",
+    "node_modules"
+  ],
+  "exclude_substrings": [
+    "development/temp",
+    "development\\temp",
+    "step0_raw",
+    "dev_logs",
+    "Raw_Ingest",
+    "PKB_Narrative"
+  ],
+  "max_bytes": 200000
+}
