@@ -1,4 +1,4 @@
-"""Drop topics that are not job-facing project work or Austin's own venture."""
+"""Drop topics that are not job-facing project work or the author's own venture."""
 
 from __future__ import annotations
 
@@ -8,8 +8,9 @@ from pathlib import Path
 from narrative.render import render_views
 from narrative.store import Store
 
-DB = Path(r"C:\Austin\PKB_project\tier_2\PKB_Narrative\data\narrative.sqlite")
-VIEWS = Path(r"C:\Austin\PKB_project\tier_2\PKB_Narrative\views")
+VAULT = Path(__file__).resolve().parents[1]
+DB = VAULT / "data" / "narrative.sqlite"
+VIEWS = VAULT / "views"
 
 # Deck-play loops, set-meta notes, a scraped fee fact, and generic
 # license/README surveys. Project builds and the selling venture stay.

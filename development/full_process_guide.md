@@ -2,10 +2,10 @@
 
 This file is the run guide for `tier_2/PKB_Narrative`. It describes what the vault is for, what a run is allowed to read, and the exact steps the program takes when you ask it to run.
 
-The interpreter is `C:\Austin\PKB_project\.venv\Scripts\python.exe`. That environment belongs to this repo. It is not the system Python. From `tier_2/PKB_Narrative`, the command form is:
+The interpreter is `.venv\Scripts\python.exe` at the project root. That environment belongs to this repo. It is not the system Python. From `tier_2/PKB_Narrative`, the command form is:
 
 ```text
-C:\Austin\PKB_project\.venv\Scripts\python.exe -m narrative <command>
+..\.venv\Scripts\python.exe -m narrative <command>
 ```
 
 `CURSOR_API_KEY` is read from the environment inside the process. It is not written into this guide, the database, or the audit.
@@ -25,7 +25,7 @@ Sources are read-only. The run does not write Tier 0, the Tier 1 copy, or any ot
 
 Eligible:
 
-- Every dated note under `tier_1/Austin_PKB_Copy/Development Journal Folder/Project Dev Pages`.
+- Every dated note under the Project Dev Pages path set in `config/sources.json`.
 - `Agent.md` and `*_root.md` for `tier_1/Agent_Operative_KB` and `tier_1/Agent_Ingestion_KB`.
 - For each other Tier 2 project: `Agent.md`, `*_root.md`, and `development/**/*.md`.
 
