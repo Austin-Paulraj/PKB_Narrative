@@ -2,20 +2,20 @@
 
 The task is not registered.
 
-Interpreter: `C:\Austin\PKB_project\.venv\Scripts\python.exe`
-Working directory: `C:\Austin\PKB_project\tier_2\PKB_Narrative`
+Interpreter: `.venv\Scripts\python.exe` at the project root
+Working directory: `tier_2/PKB_Narrative`
 Schedule: once a day, with no Cursor window required.
 
 Command:
 
 ```
-"C:\Austin\PKB_project\.venv\Scripts\python.exe" -m narrative refresh
+..\.venv\Scripts\python.exe -m narrative refresh
 ```
 
 Registration command, not run by this dry run:
 
 ```
-schtasks /Create /TN PKB_Narrative_refresh /SC DAILY /ST 07:00 /TR ""C:\Austin\PKB_project\.venv\Scripts\python.exe" -m narrative refresh"
+schtasks /Create /TN PKB_Narrative_refresh /SC DAILY /ST 07:00 /TR "..\.venv\Scripts\python.exe -m narrative refresh"
 ```
 
 Registered: no
