@@ -1,0 +1,5351 @@
+{
+  "generated_at": "2026-12-26T11:46:31+00:00",
+  "vault": "C:\\Austin\\PKB_project\\tier_2\\PKB_Narrative",
+  "mode": "execute",
+  "counts": {
+    "DELETE": 235,
+    "PRESERVE": 61,
+    "REVIEW": 3
+  },
+  "inventory": [
+    {
+      "path": ".gitignore",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "protected_source",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": ".obsidian",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "protected_source",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": ".obsidian/app.json",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "protected_source",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": ".pytest_cache",
+      "type": "dir",
+      "producer": "v1_runtime",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": ".pytest_cache/.gitignore",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "protected_source",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": ".pytest_cache/CACHEDIR.TAG",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": ".pytest_cache/README.md",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": ".pytest_cache/v",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": ".pytest_cache/v/cache",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": ".pytest_cache/v/cache/lastfailed",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": ".pytest_cache/v/cache/nodeids",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "Agent.md",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "protected_source",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "Narrative_Inspect.ipynb",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "protected_source",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "PKB_Narrative_root.md",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "protected_source",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "config",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "config/sources.json",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "v1_or_config_note",
+      "status": "present",
+      "action": "REVIEW",
+      "reason": "not_auto_deleted",
+      "recoverability": "in_place",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "data",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "data/narrative.sqlite",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "development",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "development/adapter_proof.json",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "v1_or_config_note",
+      "status": "present",
+      "action": "REVIEW",
+      "reason": "not_auto_deleted",
+      "recoverability": "in_place",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "development/audit.md",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "development/backfill_progress.txt",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "development/daily_refresh.md",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "v1_or_config_note",
+      "status": "present",
+      "action": "REVIEW",
+      "reason": "not_auto_deleted",
+      "recoverability": "in_place",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "development/full_process_guide.md",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "development/v2",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "development/v2/00_v1_deletion_inventory.json",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "development/v2/00_v1_deletion_inventory.md",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__init__.py",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__main__.py",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__pycache__",
+      "type": "dir",
+      "producer": "v1_runtime",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__pycache__/__init__.cpython-311.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__pycache__/__init__.cpython-312.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__pycache__/__main__.cpython-311.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__pycache__/__main__.cpython-312.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__pycache__/cli.cpython-311.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__pycache__/cli.cpython-312.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__pycache__/discover.cpython-311.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__pycache__/discover.cpython-312.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__pycache__/graph.cpython-311.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__pycache__/graph.cpython-312.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__pycache__/inspect.cpython-311.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__pycache__/inspect.cpython-312.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__pycache__/pipeline.cpython-311.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__pycache__/pipeline.cpython-312.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__pycache__/policy.cpython-311.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__pycache__/policy.cpython-312.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__pycache__/prune_job_facing.cpython-312.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__pycache__/render.cpython-311.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__pycache__/render.cpython-312.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__pycache__/run_backfill.cpython-312.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__pycache__/store.cpython-311.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/__pycache__/store.cpython-312.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/cli.py",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/discover.py",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/graph.py",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/inspect.py",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/pipeline.py",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/policy.py",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/prune_job_facing.py",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/render.py",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/run_backfill.py",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "narrative/store.py",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "prompts",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "prompts/extract_v1.md",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "prompts/match_v1.md",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "pytest.ini",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "protected_source",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "requirements.txt",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "protected_source",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "scripts",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "scripts/__init__.py",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "scripts/__pycache__",
+      "type": "dir",
+      "producer": "v1_runtime",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "scripts/__pycache__/__init__.cpython-312.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "scripts/__pycache__/purge_v1_artifacts.cpython-312.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "scripts/purge_v1_artifacts.py",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "shared",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "shared/__init__.py",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "shared/__pycache__",
+      "type": "dir",
+      "producer": "v1_runtime",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "shared/__pycache__/__init__.cpython-311.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "shared/__pycache__/__init__.cpython-312.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "shared/__pycache__/cursor_llm.cpython-311.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "shared/__pycache__/cursor_llm.cpython-312.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "shared/__pycache__/hashing.cpython-311.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "shared/__pycache__/hashing.cpython-312.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "shared/__pycache__/privacy.cpython-311.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "shared/__pycache__/privacy.cpython-312.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "shared/cursor_llm.py",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "shared/hashing.py",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "shared/privacy.py",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/__pycache__",
+      "type": "dir",
+      "producer": "v1_runtime",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/__pycache__/test_narrative.cpython-311-pytest-9.2.0.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/__pycache__/test_narrative.cpython-311.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/__pycache__/test_narrative.cpython-312-pytest-9.2.0.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/__pycache__/test_purge.cpython-312-pytest-9.2.0.pyc",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "bytecode_or_pytest_cache",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "generated_cache",
+      "recoverability": "regenerable",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/fixtures",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/fixtures/mini_pkb",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/fixtures/mini_pkb/personal",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/fixtures/mini_pkb/personal/note.md",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/fixtures/mini_pkb/tier1",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/fixtures/mini_pkb/tier1/Project Dev Pages",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/fixtures/mini_pkb/tier1/Project Dev Pages/Grid",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/fixtures/mini_pkb/tier1/Project Dev Pages/Grid/September 1st 2026 (Grid).md",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/fixtures/mini_pkb/tier1/Project Dev Pages/Grid/September 2nd 2026 (Grid).md",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/fixtures/mini_pkb/tier1/Project Dev Pages/Grid/inject.md",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/fixtures/mini_pkb/tier1/Project Dev Pages/Other",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/fixtures/mini_pkb/tier1/Project Dev Pages/Other/September 1st 2026 (Other).md",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/fixtures/mini_pkb/tier2",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/fixtures/mini_pkb/tier2/Grid",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/fixtures/mini_pkb/tier2/Grid/Grid_root.md",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/fixtures/mini_pkb/tier2/Grid/development",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/fixtures/mini_pkb/tier2/Grid/development/implementation.md",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/fixtures/mini_pkb/tier2/Grid/development/temp",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/fixtures/mini_pkb/tier2/Grid/development/temp/dump.md",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/test_narrative.py",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "tests/test_purge.py",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "repository_source",
+      "status": "present",
+      "action": "PRESERVE",
+      "reason": "source_or_guide",
+      "recoverability": "n/a",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views",
+      "type": "dir",
+      "producer": "v1_or_repo",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views.rar",
+      "type": "file",
+      "producer": "v1_or_repo",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/manifest_latest.json",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/public",
+      "type": "dir",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics",
+      "type": "dir",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics.csv",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/1.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/10.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/100.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/101.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/102.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/103.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/104.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/105.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/106.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/107.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/108.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/109.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/11.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/110.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/111.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/112.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/113.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/114.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/115.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/116.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/117.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/118.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/119.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/12.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/120.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/121.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/122.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/123.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/124.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/125.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/126.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/127.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/128.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/129.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/13.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/130.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/131.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/132.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/133.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/134.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/135.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/136.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/137.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/138.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/139.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/14.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/140.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/141.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/142.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/143.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/144.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/145.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/146.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/147.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/148.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/149.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/15.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/150.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/151.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/152.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/153.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/154.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/155.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/156.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/157.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/158.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/159.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/16.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/160.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/161.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/162.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/163.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/164.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/165.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/166.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/167.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/168.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/169.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/17.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/170.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/171.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/172.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/173.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/174.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/175.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/176.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/177.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/178.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/18.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/19.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/2.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/20.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/21.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/22.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/23.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/24.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/25.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/26.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/27.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/28.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/29.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/3.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/30.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/31.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/32.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/33.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/34.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/35.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/36.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/37.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/38.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/39.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/4.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/40.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/41.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/42.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/43.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/44.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/45.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/46.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/47.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/48.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/49.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/5.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/50.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/51.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/52.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/53.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/54.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/55.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/56.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/57.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/58.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/59.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/6.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/60.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/61.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/62.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/63.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/64.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/65.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/66.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/67.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/68.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/69.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/7.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/70.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/71.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/72.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/73.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/74.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/75.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/76.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/77.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/78.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/79.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/8.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/80.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/81.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/82.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/83.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/84.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/85.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/86.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/87.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/88.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/89.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/9.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/90.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/91.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/92.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/93.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/94.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/95.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/96.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/97.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/98.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    },
+    {
+      "path": "views/topics/99.md",
+      "type": "file",
+      "producer": "v1_runtime",
+      "purpose": "v1_store_or_view",
+      "status": "present",
+      "action": "DELETE",
+      "reason": "obsolete_v1_generated",
+      "recoverability": "archive_then_delete",
+      "exists": true,
+      "symlink_or_junction": false,
+      "canonical_ok": true
+    }
+  ],
+  "deleted": [
+    {
+      "path": ".pytest_cache/CACHEDIR.TAG",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": ".pytest_cache/README.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": ".pytest_cache/v/cache/lastfailed",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": ".pytest_cache/v/cache/nodeids",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "data/narrative.sqlite",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "development/audit.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "development/backfill_progress.txt",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "narrative/__pycache__/__init__.cpython-311.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "narrative/__pycache__/__init__.cpython-312.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "narrative/__pycache__/__main__.cpython-311.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "narrative/__pycache__/__main__.cpython-312.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "narrative/__pycache__/cli.cpython-311.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "narrative/__pycache__/cli.cpython-312.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "narrative/__pycache__/discover.cpython-311.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "narrative/__pycache__/discover.cpython-312.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "narrative/__pycache__/graph.cpython-311.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "narrative/__pycache__/graph.cpython-312.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "narrative/__pycache__/inspect.cpython-311.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "narrative/__pycache__/inspect.cpython-312.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "narrative/__pycache__/pipeline.cpython-311.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "narrative/__pycache__/pipeline.cpython-312.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "narrative/__pycache__/policy.cpython-311.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "narrative/__pycache__/policy.cpython-312.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "narrative/__pycache__/prune_job_facing.cpython-312.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "narrative/__pycache__/render.cpython-311.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "narrative/__pycache__/render.cpython-312.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "narrative/__pycache__/run_backfill.cpython-312.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "narrative/__pycache__/store.cpython-311.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "narrative/__pycache__/store.cpython-312.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "scripts/__pycache__/__init__.cpython-312.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "scripts/__pycache__/purge_v1_artifacts.cpython-312.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "shared/__pycache__/__init__.cpython-311.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "shared/__pycache__/__init__.cpython-312.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "shared/__pycache__/cursor_llm.cpython-311.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "shared/__pycache__/cursor_llm.cpython-312.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "shared/__pycache__/hashing.cpython-311.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "shared/__pycache__/hashing.cpython-312.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "shared/__pycache__/privacy.cpython-311.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "shared/__pycache__/privacy.cpython-312.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "tests/__pycache__/test_narrative.cpython-311-pytest-9.2.0.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "tests/__pycache__/test_narrative.cpython-311.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "tests/__pycache__/test_narrative.cpython-312-pytest-9.2.0.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "tests/__pycache__/test_purge.cpython-312-pytest-9.2.0.pyc",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views.rar",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/manifest_latest.json",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics.csv",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/1.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/10.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/100.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/101.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/102.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/103.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/104.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/105.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/106.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/107.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/108.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/109.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/11.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/110.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/111.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/112.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/113.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/114.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/115.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/116.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/117.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/118.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/119.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/12.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/120.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/121.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/122.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/123.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/124.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/125.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/126.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/127.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/128.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/129.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/13.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/130.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/131.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/132.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/133.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/134.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/135.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/136.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/137.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/138.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/139.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/14.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/140.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/141.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/142.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/143.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/144.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/145.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/146.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/147.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/148.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/149.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/15.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/150.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/151.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/152.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/153.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/154.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/155.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/156.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/157.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/158.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/159.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/16.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/160.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/161.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/162.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/163.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/164.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/165.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/166.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/167.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/168.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/169.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/17.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/170.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/171.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/172.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/173.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/174.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/175.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/176.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/177.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/178.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/18.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/19.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/2.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/20.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/21.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/22.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/23.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/24.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/25.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/26.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/27.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/28.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/29.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/3.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/30.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/31.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/32.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/33.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/34.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/35.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/36.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/37.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/38.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/39.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/4.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/40.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/41.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/42.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/43.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/44.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/45.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/46.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/47.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/48.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/49.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/5.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/50.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/51.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/52.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/53.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/54.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/55.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/56.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/57.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/58.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/59.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/6.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/60.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/61.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/62.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/63.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/64.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/65.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/66.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/67.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/68.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/69.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/7.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/70.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/71.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/72.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/73.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/74.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/75.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/76.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/77.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/78.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/79.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/8.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/80.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/81.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/82.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/83.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/84.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/85.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/86.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/87.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/88.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/89.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/9.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/90.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/91.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/92.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/93.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/94.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/95.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/96.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/97.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/98.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics/99.md",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": ".pytest_cache/v/cache",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": ".pytest_cache/v",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "narrative/__pycache__",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "scripts/__pycache__",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "shared/__pycache__",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "tests/__pycache__",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/public",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views/topics",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": ".pytest_cache",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "data",
+      "deleted": true,
+      "error": null
+    },
+    {
+      "path": "views",
+      "deleted": true,
+      "error": null
+    }
+  ],
+  "preserved_sample": [
+    ".gitignore",
+    ".obsidian",
+    ".obsidian/app.json",
+    ".pytest_cache/.gitignore",
+    "Agent.md",
+    "Narrative_Inspect.ipynb",
+    "PKB_Narrative_root.md",
+    "config",
+    "development",
+    "development/full_process_guide.md",
+    "development/v2",
+    "development/v2/00_v1_deletion_inventory.json",
+    "development/v2/00_v1_deletion_inventory.md",
+    "narrative",
+    "narrative/__init__.py",
+    "narrative/__main__.py",
+    "narrative/cli.py",
+    "narrative/discover.py",
+    "narrative/graph.py",
+    "narrative/inspect.py",
+    "narrative/pipeline.py",
+    "narrative/policy.py",
+    "narrative/prune_job_facing.py",
+    "narrative/render.py",
+    "narrative/run_backfill.py",
+    "narrative/store.py",
+    "prompts",
+    "prompts/extract_v1.md",
+    "prompts/match_v1.md",
+    "pytest.ini",
+    "requirements.txt",
+    "scripts",
+    "scripts/__init__.py",
+    "scripts/purge_v1_artifacts.py",
+    "shared",
+    "shared/__init__.py",
+    "shared/cursor_llm.py",
+    "shared/hashing.py",
+    "shared/privacy.py",
+    "tests"
+  ],
+  "review": [
+    "config/sources.json",
+    "development/adapter_proof.json",
+    "development/daily_refresh.md"
+  ],
+  "archive_dir": "C:\\Austin\\PKB_project\\tier_2\\PKB_Narrative_v1_recovery_archive\\20261226Tstep0",
+  "archived": [
+    ".pytest_cache/CACHEDIR.TAG",
+    ".pytest_cache/README.md",
+    ".pytest_cache/v/cache/lastfailed",
+    ".pytest_cache/v/cache/nodeids",
+    "data/narrative.sqlite",
+    "development/audit.md",
+    "development/backfill_progress.txt",
+    "narrative/__pycache__/__init__.cpython-311.pyc",
+    "narrative/__pycache__/__init__.cpython-312.pyc",
+    "narrative/__pycache__/__main__.cpython-311.pyc",
+    "narrative/__pycache__/__main__.cpython-312.pyc",
+    "narrative/__pycache__/cli.cpython-311.pyc",
+    "narrative/__pycache__/cli.cpython-312.pyc",
+    "narrative/__pycache__/discover.cpython-311.pyc",
+    "narrative/__pycache__/discover.cpython-312.pyc",
+    "narrative/__pycache__/graph.cpython-311.pyc",
+    "narrative/__pycache__/graph.cpython-312.pyc",
+    "narrative/__pycache__/inspect.cpython-311.pyc",
+    "narrative/__pycache__/inspect.cpython-312.pyc",
+    "narrative/__pycache__/pipeline.cpython-311.pyc",
+    "narrative/__pycache__/pipeline.cpython-312.pyc",
+    "narrative/__pycache__/policy.cpython-311.pyc",
+    "narrative/__pycache__/policy.cpython-312.pyc",
+    "narrative/__pycache__/prune_job_facing.cpython-312.pyc",
+    "narrative/__pycache__/render.cpython-311.pyc",
+    "narrative/__pycache__/render.cpython-312.pyc",
+    "narrative/__pycache__/run_backfill.cpython-312.pyc",
+    "narrative/__pycache__/store.cpython-311.pyc",
+    "narrative/__pycache__/store.cpython-312.pyc",
+    "scripts/__pycache__/__init__.cpython-312.pyc",
+    "scripts/__pycache__/purge_v1_artifacts.cpython-312.pyc",
+    "shared/__pycache__/__init__.cpython-311.pyc",
+    "shared/__pycache__/__init__.cpython-312.pyc",
+    "shared/__pycache__/cursor_llm.cpython-311.pyc",
+    "shared/__pycache__/cursor_llm.cpython-312.pyc",
+    "shared/__pycache__/hashing.cpython-311.pyc",
+    "shared/__pycache__/hashing.cpython-312.pyc",
+    "shared/__pycache__/privacy.cpython-311.pyc",
+    "shared/__pycache__/privacy.cpython-312.pyc",
+    "tests/__pycache__/test_narrative.cpython-311-pytest-9.2.0.pyc",
+    "tests/__pycache__/test_narrative.cpython-311.pyc",
+    "tests/__pycache__/test_narrative.cpython-312-pytest-9.2.0.pyc",
+    "tests/__pycache__/test_purge.cpython-312-pytest-9.2.0.pyc",
+    "views.rar",
+    "views/manifest_latest.json",
+    "views/topics.csv",
+    "views/topics/1.md",
+    "views/topics/10.md",
+    "views/topics/100.md",
+    "views/topics/101.md",
+    "views/topics/102.md",
+    "views/topics/103.md",
+    "views/topics/104.md",
+    "views/topics/105.md",
+    "views/topics/106.md",
+    "views/topics/107.md",
+    "views/topics/108.md",
+    "views/topics/109.md",
+    "views/topics/11.md",
+    "views/topics/110.md",
+    "views/topics/111.md",
+    "views/topics/112.md",
+    "views/topics/113.md",
+    "views/topics/114.md",
+    "views/topics/115.md",
+    "views/topics/116.md",
+    "views/topics/117.md",
+    "views/topics/118.md",
+    "views/topics/119.md",
+    "views/topics/12.md",
+    "views/topics/120.md",
+    "views/topics/121.md",
+    "views/topics/122.md",
+    "views/topics/123.md",
+    "views/topics/124.md",
+    "views/topics/125.md",
+    "views/topics/126.md",
+    "views/topics/127.md",
+    "views/topics/128.md",
+    "views/topics/129.md",
+    "views/topics/13.md",
+    "views/topics/130.md",
+    "views/topics/131.md",
+    "views/topics/132.md",
+    "views/topics/133.md",
+    "views/topics/134.md",
+    "views/topics/135.md",
+    "views/topics/136.md",
+    "views/topics/137.md",
+    "views/topics/138.md",
+    "views/topics/139.md",
+    "views/topics/14.md",
+    "views/topics/140.md",
+    "views/topics/141.md",
+    "views/topics/142.md",
+    "views/topics/143.md",
+    "views/topics/144.md",
+    "views/topics/145.md",
+    "views/topics/146.md",
+    "views/topics/147.md",
+    "views/topics/148.md",
+    "views/topics/149.md",
+    "views/topics/15.md",
+    "views/topics/150.md",
+    "views/topics/151.md",
+    "views/topics/152.md",
+    "views/topics/153.md",
+    "views/topics/154.md",
+    "views/topics/155.md",
+    "views/topics/156.md",
+    "views/topics/157.md",
+    "views/topics/158.md",
+    "views/topics/159.md",
+    "views/topics/16.md",
+    "views/topics/160.md",
+    "views/topics/161.md",
+    "views/topics/162.md",
+    "views/topics/163.md",
+    "views/topics/164.md",
+    "views/topics/165.md",
+    "views/topics/166.md",
+    "views/topics/167.md",
+    "views/topics/168.md",
+    "views/topics/169.md",
+    "views/topics/17.md",
+    "views/topics/170.md",
+    "views/topics/171.md",
+    "views/topics/172.md",
+    "views/topics/173.md",
+    "views/topics/174.md",
+    "views/topics/175.md",
+    "views/topics/176.md",
+    "views/topics/177.md",
+    "views/topics/178.md",
+    "views/topics/18.md",
+    "views/topics/19.md",
+    "views/topics/2.md",
+    "views/topics/20.md",
+    "views/topics/21.md",
+    "views/topics/22.md",
+    "views/topics/23.md",
+    "views/topics/24.md",
+    "views/topics/25.md",
+    "views/topics/26.md",
+    "views/topics/27.md",
+    "views/topics/28.md",
+    "views/topics/29.md",
+    "views/topics/3.md",
+    "views/topics/30.md",
+    "views/topics/31.md",
+    "views/topics/32.md",
+    "views/topics/33.md",
+    "views/topics/34.md",
+    "views/topics/35.md",
+    "views/topics/36.md",
+    "views/topics/37.md",
+    "views/topics/38.md",
+    "views/topics/39.md",
+    "views/topics/4.md",
+    "views/topics/40.md",
+    "views/topics/41.md",
+    "views/topics/42.md",
+    "views/topics/43.md",
+    "views/topics/44.md",
+    "views/topics/45.md",
+    "views/topics/46.md",
+    "views/topics/47.md",
+    "views/topics/48.md",
+    "views/topics/49.md",
+    "views/topics/5.md",
+    "views/topics/50.md",
+    "views/topics/51.md",
+    "views/topics/52.md",
+    "views/topics/53.md",
+    "views/topics/54.md",
+    "views/topics/55.md",
+    "views/topics/56.md",
+    "views/topics/57.md",
+    "views/topics/58.md",
+    "views/topics/59.md",
+    "views/topics/6.md",
+    "views/topics/60.md",
+    "views/topics/61.md",
+    "views/topics/62.md",
+    "views/topics/63.md",
+    "views/topics/64.md",
+    "views/topics/65.md",
+    "views/topics/66.md",
+    "views/topics/67.md",
+    "views/topics/68.md",
+    "views/topics/69.md",
+    "views/topics/7.md",
+    "views/topics/70.md",
+    "views/topics/71.md",
+    "views/topics/72.md",
+    "views/topics/73.md",
+    "views/topics/74.md",
+    "views/topics/75.md",
+    "views/topics/76.md",
+    "views/topics/77.md",
+    "views/topics/78.md",
+    "views/topics/79.md",
+    "views/topics/8.md",
+    "views/topics/80.md",
+    "views/topics/81.md",
+    "views/topics/82.md",
+    "views/topics/83.md",
+    "views/topics/84.md",
+    "views/topics/85.md",
+    "views/topics/86.md",
+    "views/topics/87.md",
+    "views/topics/88.md",
+    "views/topics/89.md",
+    "views/topics/9.md",
+    "views/topics/90.md",
+    "views/topics/91.md",
+    "views/topics/92.md",
+    "views/topics/93.md",
+    "views/topics/94.md",
+    "views/topics/95.md",
+    "views/topics/96.md",
+    "views/topics/97.md",
+    "views/topics/98.md",
+    "views/topics/99.md"
+  ],
+  "errors": []
+}

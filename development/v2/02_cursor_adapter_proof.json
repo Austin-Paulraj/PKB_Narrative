@@ -1,0 +1,9 @@
+{
+  "proven": false,
+  "shell": false,
+  "force": false,
+  "yolo": false,
+  "cli_available": true,
+  "cli_reason": "cli_present",
+  "reason": "ValueError:ask_call_failed:Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable, or pass --api-key-file, or set CURSOR_API_KEY_FILE.\n"
+}

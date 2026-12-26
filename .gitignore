@@ -1,5 +1,6 @@
 data/
 views/
+runtime/
 __pycache__/
 .pytest_cache/
 *.db
@@ -8,3 +9,8 @@ __pycache__/
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
+*.rar
+.env
+.env.*
+config/projects.local.json
+*.pyc

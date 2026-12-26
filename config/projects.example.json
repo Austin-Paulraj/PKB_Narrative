@@ -1,0 +1,38 @@
+{
+  "pkb_root": "../..",
+  "selected_project_id": "LinkedIn-AutoPosting",
+  "external_sources": "review",
+  "max_reference_depth": 2,
+  "max_references_per_run": 30,
+  "max_bytes": 200000,
+  "projects": {
+    "LinkedIn-AutoPosting": {
+      "project_id": "LinkedIn-AutoPosting",
+      "tier2_root": "tier_2/LinkedIn-AutoPosting",
+      "pdj_chapter": "tier_1/Austin_PKB_Copy/Development Journal Folder/Project Dev Pages/LinkedIn-AutoPosting",
+      "include_globs": ["Agent.md", "*_root.md", "development/**/*.md"],
+      "exclude_dir_names": [".obsidian", "temp", "step0_raw", "__pycache__", ".venv", "node_modules"],
+      "exclude_substrings": ["development/temp", "development\\temp", "step0_raw"],
+      "entry_files": ["Agent.md", "LinkedIn-AutoPosting_root.md"]
+    },
+    "PKB_Narrative": {
+      "project_id": "PKB_Narrative",
+      "tier2_root": "tier_2/PKB_Narrative",
+      "pdj_chapter": null,
+      "include_globs": ["Agent.md", "*_root.md", "development/**/*.md"],
+      "exclude_dir_names": [".obsidian", "runtime", "data", "views", "temp", "__pycache__", ".pytest_cache", ".git"],
+      "exclude_substrings": ["runtime/", "runtime\\", "data/", "data\\", "views/", "views\\"],
+      "entry_files": ["Agent.md", "PKB_Narrative_root.md"]
+    },
+    "Seal_Game_Dev": {
+      "project_id": "Seal_Game_Dev",
+      "tier2_root": "tier_2/Seal_Game_Dev",
+      "pdj_chapter": "tier_1/Austin_PKB_Copy/Development Journal Folder/Project Dev Pages/Seal_Game_Dev",
+      "include_globs": ["Agent.md", "*_root.md", "development/**/*.md"],
+      "exclude_dir_names": [".obsidian", "temp", "__pycache__"],
+      "exclude_substrings": [],
+      "entry_files": ["Agent.md", "Seal_Game_Dev_root.md"],
+      "unsupported_suffixes": [".pdf"]
+    }
+  }
+}

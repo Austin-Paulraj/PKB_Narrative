@@ -1,0 +1,10 @@
+{
+  "schema_version": "2.1",
+  "contract_version": "2.1",
+  "renderer_version": "v2.1.0",
+  "model_id": "auto",
+  "adapter_timeout_seconds": 180,
+  "max_format_repairs": 1,
+  "max_n7_repairs": 1,
+  "schedule_enabled": false
+}
