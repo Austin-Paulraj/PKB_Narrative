@@ -1,0 +1,90 @@
+{
+  "schema_version": "2.2-incremental",
+  "project_id": "DEMO_PROJECT",
+  "context_revision": 2,
+  "overview": {
+    "summary": "The project is investigating cache invalidation after schema changes. A local stale-read test was recorded; no validated fix is established.",
+    "evidence_ids": [
+      "EV-010",
+      "EV-017"
+    ],
+    "coverage_note": "Only the earlier design note and one test-log source have been considered in this fictional fixture."
+  },
+  "knowledge_items": [
+    {
+      "item_id": "KI-003",
+      "facet": "technical_mechanism",
+      "subject_key": "Cache invalidation under additive schema changes",
+      "current_statement": "TTL-only invalidation was proposed; a later local test recorded a stale payload after the schema changed, and the cause remains unresolved.",
+      "current_evidence_ids": [
+        "EV-010",
+        "EV-017"
+      ],
+      "details": {
+        "question_or_objective": "Does the cache remain correct after a schema field is added?",
+        "motivation_and_constraints": [
+          "Avoid stale payloads when data representation changes."
+        ],
+        "mechanism_or_method": "Earlier proposal: TTL-only invalidation; actual implemented mechanism has not been inspected.",
+        "inputs_and_outputs": [
+          "Local test input included a cache payload from before a schema change",
+          "Test observed a stale payload"
+        ],
+        "assumptions_and_parameters": [
+          "Earlier expectation: TTL expiration would suffice"
+        ],
+        "decisions_and_alternatives": [
+          "Earlier decision proposal: TTL-only invalidation"
+        ],
+        "implementation_artifacts": [],
+        "observations_and_results": [
+          "A local test returned stale cached content after a schema field was added."
+        ],
+        "limitations_and_unknowns": [
+          "Unverified cache implementation",
+          "Root cause unresolved",
+          "No fix tested"
+        ],
+        "other_grounded_details": []
+      },
+      "claim_stages": [
+        {
+          "evidence_id": "EV-010",
+          "status": "proposed",
+          "scope": "Prior design expectation"
+        },
+        {
+          "evidence_id": "EV-017",
+          "status": "tested",
+          "scope": "Local stale-read observation"
+        }
+      ],
+      "history_change_ids": [
+        "H-017"
+      ],
+      "source_version_ids": [
+        "SRC-010_PRIOR_VERSION",
+        "SRC-017_9c72b1ab648cbac3"
+      ],
+      "currentness": "current_supported",
+      "related_item_ids": []
+    }
+  ],
+  "open_questions": [
+    "Which invalidation behavior caused the local stale read?"
+  ],
+  "history_change_ids": [
+    "H-017"
+  ],
+  "processed_source_version_ids": [
+    "SRC-010_PRIOR_VERSION",
+    "SRC-017_9c72b1ab648cbac3"
+  ],
+  "held_or_unprocessed_sources": [
+    "Actual cache implementation has not been inspected"
+  ],
+  "integration_history": [
+    "COMMIT-DEMO-017"
+  ],
+  "knowledge_relationships": []
+}

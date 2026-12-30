@@ -1,0 +1,70 @@
+{
+  "claims": [
+    {
+      "event_key": "evt_local_stale_read",
+      "title": "Local stale cache payload after schema change",
+      "text": "A local test recorded a stale cache payload after adding a schema field.",
+      "quote": "After adding the schema field, the local test returned a stale cached payload.",
+      "source_id": "SRC-017",
+      "source_version_id": "SRC-017_9c72b1ab648cbac3",
+      "source_locator": "tests/cache_schema.md#L1",
+      "passage_id": "PAS-017-01",
+      "origin": "local_test_or_result",
+      "document_type": "test_log",
+      "actor": "unknown",
+      "time_or_version": "unknown",
+      "claim_scope": "One local cache-read test after an additive schema field change",
+      "attribution": "local_observation",
+      "status": "tested",
+      "asserted_stage_text": null,
+      "status_basis": "A named local test observation is recorded. No production or validated-fix claim.",
+      "privacy": "internal",
+      "evidence_type": "test_observation",
+      "problem_or_question": "Does the existing cache strategy remain correct after the schema changes?",
+      "technical_details": "The test returned a stale cached payload after a schema field was added.",
+      "reasoning": "The observed stale read challenges the earlier stated sufficiency of TTL-only expiry; the root cause is not established by this log.",
+      "inputs": [
+        "A cached payload created before a schema field was added"
+      ],
+      "outputs": [
+        "A stale cached payload returned in a local test"
+      ],
+      "assumptions": [],
+      "methods": [
+        "Local cache-read test"
+      ],
+      "alternatives": [],
+      "observations": [
+        "Stale payload returned after schema change"
+      ],
+      "limitations": [
+        "Single local test; production behavior not established",
+        "No validated fix in the supplied passage"
+      ],
+      "related_claim_keys": [],
+      "confidence_note": "The observation is recorded; a causal explanation is not established."
+    }
+  ],
+  "unresolved_questions": [
+    {
+      "question": "Which part of cache invalidation caused the stale read?",
+      "related_event_keys": [
+        "evt_local_stale_read"
+      ],
+      "needed_evidence": [
+        "Cache-key implementation and reproduction with changed invalidation"
+      ],
+      "consequence": "Do not describe any fix or root cause as proven."
+    }
+  ],
+  "extraction_notes": "One test-log passage was supplied and inspected. This does not prove the entire project was read.",
+  "coverage": {
+    "target_source_version_id": "SRC-017_9c72b1ab648cbac3",
+    "processed_passage_ids": [
+      "PAS-017-01"
+    ],
+    "unprocessed_passage_ids": [],
+    "unprocessed_reasons": [],
+    "complete_for_supplied_target": true
+  }
+}

@@ -1,0 +1,460 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pkb-narrative:v2.2:n5_document_report_response_v2_2.schema",
+  "type": "object",
+  "properties": {
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "change_key": {
+            "type": "string"
+          },
+          "change_type": {
+            "type": "string",
+            "enum": [
+              "new_question",
+              "new_approach",
+              "refined_method",
+              "new_evidence",
+              "implementation_progress",
+              "test_result",
+              "failure_observed",
+              "approach_superseded",
+              "decision_reversal",
+              "scope_change",
+              "contradiction_identified",
+              "clarification"
+            ]
+          },
+          "new_event_keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "existing_event_keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "type": "string"
+          },
+          "what_changed": {
+            "type": "string"
+          },
+          "why_it_matters": {
+            "type": "string"
+          },
+          "stated_reason": {
+            "type": "string"
+          },
+          "reason_is_hypothesis": {
+            "type": "boolean"
+          },
+          "reason_support_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "measured_result",
+                  "observed_failure",
+                  "broken_assumption_with_evidence",
+                  "recorded_requirement_change",
+                  "unconfirmed_hypothesis",
+                  "unspecified"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status_before": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "proposed",
+                  "researched",
+                  "prototyped",
+                  "implemented",
+                  "tested",
+                  "validated"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status_after": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "proposed",
+                  "researched",
+                  "prototyped",
+                  "implemented",
+                  "tested",
+                  "validated"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "temporal_note": {
+            "type": "string"
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "change_key",
+          "change_type",
+          "new_event_keys",
+          "existing_event_keys",
+          "description",
+          "what_changed",
+          "why_it_matters",
+          "stated_reason",
+          "reason_is_hypothesis",
+          "reason_support_type",
+          "evidence_ids",
+          "status_before",
+          "status_after",
+          "temporal_note",
+          "limitations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "unchanged_event_keys": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "contradiction_key": {
+            "type": "string"
+          },
+          "claim_a_event_key": {
+            "type": "string"
+          },
+          "claim_b_event_key": {
+            "type": "string"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "incompatibility": {
+            "type": "string"
+          },
+          "possible_context_difference": {
+            "type": "string"
+          },
+          "resolution_status": {
+            "type": "string",
+            "enum": [
+              "unresolved",
+              "resolved_by_evidence"
+            ]
+          },
+          "needed_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "contradiction_key",
+          "claim_a_event_key",
+          "claim_b_event_key",
+          "evidence_ids",
+          "incompatibility",
+          "possible_context_difference",
+          "resolution_status",
+          "needed_evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "unresolved_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "related_event_keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "needed_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "question",
+          "related_event_keys",
+          "evidence_ids",
+          "needed_evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "document_report": {
+      "type": "object",
+      "properties": {
+        "scope_description": {
+          "type": "string"
+        },
+        "relation_to_project": {
+          "type": "string"
+        },
+        "supporting_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "information_groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "group_key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "facet": {
+                "type": "string",
+                "enum": [
+                  "project_context",
+                  "question_or_hypothesis",
+                  "technical_mechanism",
+                  "decision",
+                  "implementation",
+                  "experiment_or_test",
+                  "observation_or_result",
+                  "failure_or_limitation",
+                  "research_synthesis",
+                  "visual_or_interactive",
+                  "supporting_record"
+                ]
+              },
+              "summary": {
+                "type": "string"
+              },
+              "question_or_objective": {
+                "type": "string"
+              },
+              "context_and_constraints": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "method_or_mechanism": {
+                "type": "string"
+              },
+              "inputs_and_outputs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "decision_and_rationale": {
+                "type": "string"
+              },
+              "conditions_and_parameters": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "artifacts_and_observations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "outcomes_and_status_limits": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "open_questions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "group_key",
+              "label",
+              "facet",
+              "summary",
+              "question_or_objective",
+              "context_and_constraints",
+              "method_or_mechanism",
+              "inputs_and_outputs",
+              "decision_and_rationale",
+              "conditions_and_parameters",
+              "artifacts_and_observations",
+              "outcomes_and_status_limits",
+              "open_questions",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "history_analysis": {
+          "type": "object",
+          "properties": {
+            "change_keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "unchanged_event_keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "contradiction_keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "unresolved_questions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "previous_same_source_version_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "source_version_delta_note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "change_keys",
+            "unchanged_event_keys",
+            "contradiction_keys",
+            "unresolved_questions",
+            "previous_same_source_version_id",
+            "source_version_delta_note"
+          ],
+          "additionalProperties": false
+        },
+        "coverage": {
+          "type": "object",
+          "properties": {
+            "n4_complete_for_supplied_passages": {
+              "type": "boolean"
+            },
+            "unread_or_held_references": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "important_unknowns": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ready_for_accumulation": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "n4_complete_for_supplied_passages",
+            "unread_or_held_references",
+            "important_unknowns",
+            "ready_for_accumulation"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "scope_description",
+        "relation_to_project",
+        "supporting_evidence_ids",
+        "information_groups",
+        "history_analysis",
+        "coverage"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "changes",
+    "unchanged_event_keys",
+    "contradictions",
+    "unresolved_questions",
+    "document_report"
+  ],
+  "additionalProperties": false
+}

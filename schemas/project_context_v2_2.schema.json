@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pkb-narrative:v2.2:project_context_v2_2.schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "2.2-incremental"
+      ]
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "context_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "overview": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "coverage_note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary",
+        "evidence_ids",
+        "coverage_note"
+      ],
+      "additionalProperties": false
+    },
+    "knowledge_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string"
+          },
+          "facet": {
+            "type": "string",
+            "enum": [
+              "project_context",
+              "question_or_hypothesis",
+              "technical_mechanism",
+              "decision",
+              "implementation",
+              "experiment_or_test",
+              "observation_or_result",
+              "failure_or_limitation",
+              "research_synthesis",
+              "visual_or_interactive",
+              "supporting_record"
+            ]
+          },
+          "subject_key": {
+            "type": "string"
+          },
+          "current_statement": {
+            "type": "string"
+          },
+          "current_evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "details": {
+            "type": "object",
+            "properties": {
+              "question_or_objective": {
+                "type": "string"
+              },
+              "motivation_and_constraints": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "mechanism_or_method": {
+                "type": "string"
+              },
+              "inputs_and_outputs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "assumptions_and_parameters": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "decisions_and_alternatives": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "implementation_artifacts": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "observations_and_results": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "limitations_and_unknowns": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "other_grounded_details": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "question_or_objective",
+              "motivation_and_constraints",
+              "mechanism_or_method",
+              "inputs_and_outputs",
+              "assumptions_and_parameters",
+              "decisions_and_alternatives",
+              "implementation_artifacts",
+              "observations_and_results",
+              "limitations_and_unknowns",
+              "other_grounded_details"
+            ],
+            "additionalProperties": false
+          },
+          "claim_stages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "evidence_id": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "proposed",
+                    "researched",
+                    "prototyped",
+                    "implemented",
+                    "tested",
+                    "validated"
+                  ]
+                },
+                "scope": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "evidence_id",
+                "status",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "history_change_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_version_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "currentness": {
+            "type": "string",
+            "enum": [
+              "current_supported",
+              "historical_superseded",
+              "contested",
+              "pending_revalidation"
+            ]
+          },
+          "related_item_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "item_id",
+          "facet",
+          "subject_key",
+          "current_statement",
+          "current_evidence_ids",
+          "details",
+          "claim_stages",
+          "history_change_ids",
+          "source_version_ids",
+          "currentness",
+          "related_item_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "history_change_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "processed_source_version_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "held_or_unprocessed_sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "integration_history": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "knowledge_relationships": {
+      "type": "array",
+      "description": "Typed relationships between existing knowledge items; Python allocates relationship IDs and derives the related_item_ids index.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "relationship_id": {
+            "type": "string"
+          },
+          "from_item_id": {
+            "type": "string"
+          },
+          "to_item_id": {
+            "type": "string"
+          },
+          "relationship_type": {
+            "type": "string",
+            "enum": [
+              "depends_on",
+              "evaluates",
+              "alternative_to",
+              "supersedes",
+              "implements",
+              "tests",
+              "explains",
+              "related_to"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "history_change_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "relationship_id",
+          "from_item_id",
+          "to_item_id",
+          "relationship_type",
+          "evidence_ids",
+          "history_change_ids"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_id",
+    "context_revision",
+    "overview",
+    "knowledge_items",
+    "open_questions",
+    "history_change_ids",
+    "processed_source_version_ids",
+    "held_or_unprocessed_sources",
+    "integration_history"
+  ],
+  "additionalProperties": false
+}

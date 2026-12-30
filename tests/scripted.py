@@ -78,35 +78,86 @@ class ScriptedResponder:
             }
         if node_id == "N4":
             claims = []
-            for record in envelope.get("source_manifest") or []:
-                text = ""
-                # passages include quote_text; reconstruct a source text stand-in
-                passages = record.get("available_passages") or []
-                joined = "\n".join(p.get("quote_text") or "" for p in passages)
-                record = {**record, "text": joined}
-                for passage in passages:
-                    override = (self.overrides.get("n4_by_path") or {}).get(record.get("resolved_uri"), {})
-                    if self.overrides.get("skip_n4"):
-                        continue
-                    claims.append(_claim_from_passage(passage, record, **override))
-                    if self.overrides.get("one_claim"):
-                        break
-                if self.overrides.get("one_claim") and claims:
+            record = (envelope.get("source_manifest") or [{}])[0]
+            passages = record.get("available_passages") or []
+            joined = "\n".join(p.get("quote_text") or "" for p in passages)
+            record = {**record, "text": joined}
+            processed = []
+            for passage in passages:
+                override = (self.overrides.get("n4_by_path") or {}).get(record.get("resolved_uri"), {})
+                if self.overrides.get("skip_n4"):
+                    continue
+                claims.append(_claim_from_passage(passage, record, **override))
+                processed.append(passage["passage_id"])
+                if self.overrides.get("one_claim"):
                     break
             if self.overrides.get("bad_quote") and claims:
                 claims[0]["quote"] = "this quote is not in the source text at all"
             if self.overrides.get("force_status") and claims:
                 claims[0]["status"] = self.overrides["force_status"]
-            return {"claims": claims, "unresolved_questions": [], "extraction_notes": "scripted"}
+            target = envelope.get("target_source_version_id") or record.get("source_version_id")
+            return {
+                "claims": claims,
+                "unresolved_questions": [],
+                "extraction_notes": "scripted",
+                "coverage": {
+                    "target_source_version_id": target,
+                    "processed_passage_ids": processed or list(envelope.get("target_passage_ids") or []),
+                    "unprocessed_passage_ids": [],
+                    "unprocessed_reasons": [],
+                    "complete_for_supplied_target": True,
+                },
+            }
         if node_id == "N5":
             events = envelope.get("new_events") or []
+            evidence_ids = [item["evidence_id"] for item in events]
+            groups = []
+            if events:
+                groups.append(
+                    {
+                        "group_key": "local_group_1",
+                        "label": events[0].get("title") or "fixture group",
+                        "facet": "question_or_hypothesis",
+                        "summary": events[0].get("text") or "",
+                        "question_or_objective": events[0].get("problem_or_question") or "",
+                        "context_and_constraints": [],
+                        "method_or_mechanism": events[0].get("technical_details") or "",
+                        "inputs_and_outputs": [],
+                        "decision_and_rationale": "",
+                        "conditions_and_parameters": [],
+                        "artifacts_and_observations": [],
+                        "outcomes_and_status_limits": [],
+                        "open_questions": [],
+                        "evidence_ids": evidence_ids,
+                    }
+                )
+            report = {
+                "scope_description": "Fixture source reading.",
+                "relation_to_project": "Fixture source is in project scope.",
+                "supporting_evidence_ids": evidence_ids,
+                "information_groups": groups,
+                "history_analysis": {
+                    "change_keys": [],
+                    "unchanged_event_keys": [item["event_key"] for item in events] if self.overrides.get("n5_unchanged") else [],
+                    "contradiction_keys": [],
+                    "unresolved_questions": [],
+                    "previous_same_source_version_id": envelope.get("previous_same_source_version_id"),
+                    "source_version_delta_note": "scripted",
+                },
+                "coverage": {
+                    "n4_complete_for_supplied_passages": True,
+                    "unread_or_held_references": [],
+                    "important_unknowns": [],
+                    "ready_for_accumulation": True,
+                },
+            }
             if self.overrides.get("n5_unchanged"):
                 return {
                     "changes": [],
                     "unchanged_event_keys": [item["event_key"] for item in events],
                     "contradictions": [],
                     "unresolved_questions": [],
-                    "project_summary_update": "",
+                    "document_report": report,
                 }
             changes = []
             for index, event in enumerate(events, start=1):
@@ -116,7 +167,6 @@ class ScriptedResponder:
                         "change_type": self.overrides.get("change_type", "new_question"),
                         "new_event_keys": [event["event_key"]],
                         "existing_event_keys": [],
-                        "existing_topic_ids": [],
                         "description": event["text"],
                         "what_changed": event["text"],
                         "why_it_matters": "fixture",
@@ -130,17 +180,91 @@ class ScriptedResponder:
                         "limitations": [],
                     }
                 )
+            report["history_analysis"]["change_keys"] = [item["change_key"] for item in changes]
             contradictions = self.overrides.get("contradictions") or []
             return {
                 "changes": changes,
                 "unchanged_event_keys": [],
                 "contradictions": contradictions,
                 "unresolved_questions": [],
-                "project_summary_update": "Fixture history update.",
+                "document_report": report,
+            }
+        if node_id == "N5b":
+            context = envelope.get("working_context") or {}
+            items = context.get("knowledge_items") or []
+            report = envelope.get("document_report") or {}
+            reading = report.get("document_reading") or {}
+            groups = reading.get("information_groups") or []
+            evidence = envelope.get("evidence") or []
+            changes = envelope.get("changes") or []
+            version_id = envelope.get("target_source_version_id")
+            if self.overrides.get("n5b_noop") or (self.overrides.get("n5_unchanged") and items):
+                return {
+                    "source_version_id": version_id,
+                    "operations": [{"operation": "NO_OP", "reason": "no new project understanding"}],
+                    "overview_patch": {"replace_summary": None, "supporting_evidence_ids": [], "reason": ""},
+                    "unresolved_integration_questions": [],
+                    "consumed_document_group_keys": [group["group_key"] for group in groups],
+                    "coverage_note": "scripted coverage",
+                }
+            operations = []
+            history_ids = [item.get("history_change_id") for item in changes if item.get("history_change_id")]
+            evidence_ids = [item["evidence_id"] for item in evidence]
+            if items and evidence_ids:
+                operations.append(
+                    {
+                        "operation": "EXTEND_ITEM",
+                        "target_item_id": items[0]["item_id"],
+                        "statement": evidence[0].get("text") or items[0]["current_statement"],
+                        "detail_patch": {"other_grounded_details": [evidence[0].get("text") or "fixture"]},
+                        "evidence_ids": evidence_ids,
+                        "history_change_ids": history_ids,
+                        "reason": "extend fixture item",
+                    }
+                )
+            elif evidence_ids:
+                operations.append(
+                    {
+                        "operation": "ADD_ITEM",
+                        "provisional_item_key": "NEW_1",
+                        "facet": "question_or_hypothesis",
+                        "subject_key": (groups[0]["label"] if groups else "fixture subject"),
+                        "statement": evidence[0].get("text") or "fixture statement",
+                        "detail_patch": {},
+                        "evidence_ids": evidence_ids,
+                        "history_change_ids": history_ids,
+                        "reason": "new fixture item",
+                    }
+                )
+            else:
+                operations.append({"operation": "NO_OP", "reason": "no evidence"})
+            if self.overrides.get("n5b_bad_link"):
+                operations = [
+                    {
+                        "operation": "LINK_ITEMS",
+                        "target_item_id": "KI-MISSING",
+                        "related_item_ids": ["KI-ALSO-MISSING"],
+                        "evidence_ids": evidence_ids,
+                        "relationship_type": "related_to",
+                    }
+                ]
+            return {
+                "source_version_id": version_id,
+                "operations": operations,
+                "overview_patch": {
+                    "replace_summary": (evidence[0].get("text") if evidence else None),
+                    "supporting_evidence_ids": evidence_ids[:1],
+                    "reason": "scripted overview",
+                },
+                "unresolved_integration_questions": [],
+                "consumed_document_group_keys": [group["group_key"] for group in groups],
+                "coverage_note": "scripted coverage",
             }
         if node_id == "N6":
             evidence = envelope.get("evidence") or []
             existing = envelope.get("existing_topics") or []
+            if not evidence:
+                evidence = ((envelope.get("working_project_context") or {}).get("knowledge_items") and evidence) or evidence
             action = self.overrides.get("n6_action")
             if action is None:
                 action = "APPEND_REVISION" if existing else "CREATE_TOPIC"

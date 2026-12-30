@@ -1,0 +1,287 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pkb-narrative:v2.2:document_report_v2_2.schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "2.2-incremental"
+      ]
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "type": "string"
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "source_version_id": {
+          "type": "string"
+        },
+        "content_sha256": {
+          "type": "string"
+        },
+        "source_uri": {
+          "type": "string"
+        },
+        "source_modified_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "processed_at": {
+          "type": "string"
+        },
+        "prompt_versions": {
+          "type": "object",
+          "properties": {
+            "N4": {
+              "type": "string"
+            },
+            "N5": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "N4",
+            "N5"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "project_id",
+        "source_id",
+        "source_version_id",
+        "content_sha256",
+        "source_uri",
+        "source_modified_at",
+        "processed_at",
+        "prompt_versions"
+      ],
+      "additionalProperties": false
+    },
+    "document_reading": {
+      "type": "object",
+      "properties": {
+        "scope_description": {
+          "type": "string"
+        },
+        "relation_to_project": {
+          "type": "string"
+        },
+        "supporting_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "information_groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "group_key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "facet": {
+                "type": "string",
+                "enum": [
+                  "project_context",
+                  "question_or_hypothesis",
+                  "technical_mechanism",
+                  "decision",
+                  "implementation",
+                  "experiment_or_test",
+                  "observation_or_result",
+                  "failure_or_limitation",
+                  "research_synthesis",
+                  "visual_or_interactive",
+                  "supporting_record"
+                ]
+              },
+              "summary": {
+                "type": "string"
+              },
+              "question_or_objective": {
+                "type": "string"
+              },
+              "context_and_constraints": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "method_or_mechanism": {
+                "type": "string"
+              },
+              "inputs_and_outputs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "decision_and_rationale": {
+                "type": "string"
+              },
+              "conditions_and_parameters": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "artifacts_and_observations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "outcomes_and_status_limits": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "open_questions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "group_key",
+              "label",
+              "facet",
+              "summary",
+              "question_or_objective",
+              "context_and_constraints",
+              "method_or_mechanism",
+              "inputs_and_outputs",
+              "decision_and_rationale",
+              "conditions_and_parameters",
+              "artifacts_and_observations",
+              "outcomes_and_status_limits",
+              "open_questions",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "scope_description",
+        "relation_to_project",
+        "supporting_evidence_ids",
+        "information_groups"
+      ],
+      "additionalProperties": false
+    },
+    "history_analysis": {
+      "type": "object",
+      "properties": {
+        "change_keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unchanged_event_keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "contradiction_keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unresolved_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "previous_same_source_version_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_version_delta_note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "change_keys",
+        "unchanged_event_keys",
+        "contradiction_keys",
+        "unresolved_questions",
+        "previous_same_source_version_id",
+        "source_version_delta_note"
+      ],
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "n4_complete_for_supplied_passages": {
+          "type": "boolean"
+        },
+        "unread_or_held_references": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "important_unknowns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ready_for_accumulation": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "n4_complete_for_supplied_passages",
+        "unread_or_held_references",
+        "important_unknowns",
+        "ready_for_accumulation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "identity",
+    "document_reading",
+    "history_analysis",
+    "coverage"
+  ],
+  "additionalProperties": false
+}

@@ -1,9 +1,22 @@
 {
-  "proven": false,
+  "proven": true,
   "shell": false,
   "force": false,
   "yolo": false,
   "cli_available": true,
   "cli_reason": "cli_present",
-  "reason": "ValueError:ask_call_failed:Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable, or pass --api-key-file, or set CURSOR_API_KEY_FILE.\n"
+  "small_json": {
+    "status": "ok"
+  },
+  "n4_shaped": {
+    "claims": [],
+    "unresolved_questions": [],
+    "extraction_notes": "probe"
+  },
+  "malformed_handled": true,
+  "malformed_error": "AdapterError",
+  "timeout_configured_seconds": 600,
+  "no_tools": true,
+  "workspace": "empty_temp",
+  "api_key_env": "CURSOR_API_KEY"
 }

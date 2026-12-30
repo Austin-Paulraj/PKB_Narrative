@@ -18,8 +18,13 @@ def fixture_project(tmp_path: Path) -> tuple[ProjectConfig, Path]:
     (vault / "prompts").mkdir(parents=True)
     (vault / "config").mkdir()
     src_prompts = Path(__file__).resolve().parents[1] / "prompts"
-    for path in src_prompts.glob("*_v2.md"):
+    for path in list(src_prompts.glob("*_v2.md")) + list(src_prompts.glob("*_v2_2*.md")):
         (vault / "prompts" / path.name).write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
+    src_schemas = Path(__file__).resolve().parents[1] / "schemas"
+    (vault / "schemas").mkdir(parents=True, exist_ok=True)
+    if src_schemas.is_dir():
+        for path in src_schemas.glob("*.schema.json"):
+            (vault / "schemas" / path.name).write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
     (project / "Agent.md").write_text("## Links\n- [[Grid_root]]\n", encoding="utf-8")
     (project / "Grid_root.md").write_text(
         "# Grid\n\nGrid snaps drawn corners onto cells. See [[implementation]].\n",

@@ -1,0 +1,735 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pkb-narrative:v2.2:n5b_accumulation_patch_v2_2.schema",
+  "type": "object",
+  "properties": {
+    "source_version_id": {
+      "type": "string"
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "const": "ADD_ITEM"
+              },
+              "target_item_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "provisional_item_key": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "facet": {
+                "type": "string",
+                "enum": [
+                  "project_context",
+                  "question_or_hypothesis",
+                  "technical_mechanism",
+                  "decision",
+                  "implementation",
+                  "experiment_or_test",
+                  "observation_or_result",
+                  "failure_or_limitation",
+                  "research_synthesis",
+                  "visual_or_interactive",
+                  "supporting_record"
+                ]
+              },
+              "subject_key": {
+                "type": "string"
+              },
+              "statement": {
+                "type": "string"
+              },
+              "detail_patch": {
+                "type": "object",
+                "additionalProperties": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                },
+                "maxProperties": 12
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "history_change_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "related_item_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "operation",
+              "provisional_item_key",
+              "facet",
+              "subject_key",
+              "statement",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "const": "EXTEND_ITEM"
+              },
+              "target_item_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "provisional_item_key": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "facet": {
+                "type": "string",
+                "enum": [
+                  "project_context",
+                  "question_or_hypothesis",
+                  "technical_mechanism",
+                  "decision",
+                  "implementation",
+                  "experiment_or_test",
+                  "observation_or_result",
+                  "failure_or_limitation",
+                  "research_synthesis",
+                  "visual_or_interactive",
+                  "supporting_record"
+                ]
+              },
+              "subject_key": {
+                "type": "string"
+              },
+              "statement": {
+                "type": "string"
+              },
+              "detail_patch": {
+                "type": "object",
+                "additionalProperties": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                },
+                "maxProperties": 12
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "history_change_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "related_item_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "operation",
+              "target_item_id",
+              "statement",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "const": "SUPERSEDE_ITEM"
+              },
+              "target_item_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "provisional_item_key": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "facet": {
+                "type": "string",
+                "enum": [
+                  "project_context",
+                  "question_or_hypothesis",
+                  "technical_mechanism",
+                  "decision",
+                  "implementation",
+                  "experiment_or_test",
+                  "observation_or_result",
+                  "failure_or_limitation",
+                  "research_synthesis",
+                  "visual_or_interactive",
+                  "supporting_record"
+                ]
+              },
+              "subject_key": {
+                "type": "string"
+              },
+              "statement": {
+                "type": "string"
+              },
+              "detail_patch": {
+                "type": "object",
+                "additionalProperties": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                },
+                "maxProperties": 12
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "history_change_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "related_item_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "operation",
+              "target_item_id",
+              "evidence_ids",
+              "history_change_ids"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "const": "MARK_CONTESTED"
+              },
+              "target_item_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "provisional_item_key": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "facet": {
+                "type": "string",
+                "enum": [
+                  "project_context",
+                  "question_or_hypothesis",
+                  "technical_mechanism",
+                  "decision",
+                  "implementation",
+                  "experiment_or_test",
+                  "observation_or_result",
+                  "failure_or_limitation",
+                  "research_synthesis",
+                  "visual_or_interactive",
+                  "supporting_record"
+                ]
+              },
+              "subject_key": {
+                "type": "string"
+              },
+              "statement": {
+                "type": "string"
+              },
+              "detail_patch": {
+                "type": "object",
+                "additionalProperties": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                },
+                "maxProperties": 12
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "history_change_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "related_item_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "operation",
+              "target_item_id",
+              "evidence_ids",
+              "history_change_ids"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "const": "LINK_ITEMS"
+              },
+              "target_item_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "provisional_item_key": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "facet": {
+                "type": "string",
+                "enum": [
+                  "project_context",
+                  "question_or_hypothesis",
+                  "technical_mechanism",
+                  "decision",
+                  "implementation",
+                  "experiment_or_test",
+                  "observation_or_result",
+                  "failure_or_limitation",
+                  "research_synthesis",
+                  "visual_or_interactive",
+                  "supporting_record"
+                ]
+              },
+              "subject_key": {
+                "type": "string"
+              },
+              "statement": {
+                "type": "string"
+              },
+              "detail_patch": {
+                "type": "object",
+                "additionalProperties": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                },
+                "maxProperties": 12
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "history_change_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "related_item_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "operation",
+              "target_item_id",
+              "related_item_ids",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "const": "ADD_OPEN_QUESTION"
+              },
+              "target_item_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "provisional_item_key": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "facet": {
+                "type": "string",
+                "enum": [
+                  "project_context",
+                  "question_or_hypothesis",
+                  "technical_mechanism",
+                  "decision",
+                  "implementation",
+                  "experiment_or_test",
+                  "observation_or_result",
+                  "failure_or_limitation",
+                  "research_synthesis",
+                  "visual_or_interactive",
+                  "supporting_record"
+                ]
+              },
+              "subject_key": {
+                "type": "string"
+              },
+              "statement": {
+                "type": "string"
+              },
+              "detail_patch": {
+                "type": "object",
+                "additionalProperties": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                },
+                "maxProperties": 12
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "history_change_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "related_item_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "operation",
+              "statement",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "const": "NO_OP"
+              },
+              "target_item_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "provisional_item_key": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "facet": {
+                "type": "string",
+                "enum": [
+                  "project_context",
+                  "question_or_hypothesis",
+                  "technical_mechanism",
+                  "decision",
+                  "implementation",
+                  "experiment_or_test",
+                  "observation_or_result",
+                  "failure_or_limitation",
+                  "research_synthesis",
+                  "visual_or_interactive",
+                  "supporting_record"
+                ]
+              },
+              "subject_key": {
+                "type": "string"
+              },
+              "statement": {
+                "type": "string"
+              },
+              "detail_patch": {
+                "type": "object",
+                "additionalProperties": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                },
+                "maxProperties": 12
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "history_change_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "related_item_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "operation",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "overview_patch": {
+      "type": "object",
+      "properties": {
+        "replace_summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "supporting_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "replace_summary",
+        "supporting_evidence_ids",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "unresolved_integration_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "consumed_document_group_keys": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "coverage_note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_version_id",
+    "operations",
+    "overview_patch",
+    "unresolved_integration_questions",
+    "consumed_document_group_keys",
+    "coverage_note"
+  ],
+  "additionalProperties": false
+}

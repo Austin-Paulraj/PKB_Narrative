@@ -15,6 +15,24 @@ from scripts.purge_v1_artifacts import main as purge_main
 from shared.cursor_llm import AdapterBlocked, CursorAdapter, adapter_available
 
 
+def status_cmd(project_id: str) -> dict:
+    config = load_project(project_id)
+    store = ProjectStore(VAULT, config.project_id)
+    store.init()
+    lock_path = VAULT / "runtime" / "projects" / config.project_id / "run.lock"
+    context = store.project_context()
+    return {
+        "status": "status",
+        "project_id": config.project_id,
+        "last_successful_run_id": store.state().get("last_successful_run_id"),
+        "context_revision": context.get("context_revision"),
+        "knowledge_items": len(context.get("knowledge_items") or []),
+        "topics": len(store.topics()),
+        "lock_present": lock_path.is_file(),
+        "api_key_env": "CURSOR_API_KEY",
+    }
+
+
 def inspect_cmd(project_id: str) -> dict:
     config = load_project(project_id)
     store = ProjectStore(VAULT, config.project_id)
@@ -58,9 +76,10 @@ def prove_adapter() -> dict:
             payload["malformed_handled"] = True
             payload["malformed_error"] = type(exc).__name__
         payload["proven"] = small.get("status") == "ok" and isinstance(payload["n4_shaped"], dict)
-        payload["timeout_configured_seconds"] = 180
+        payload["timeout_configured_seconds"] = 600
         payload["no_tools"] = True
         payload["workspace"] = "empty_temp"
+        payload["api_key_env"] = "CURSOR_API_KEY"
     except AdapterBlocked as exc:
         payload["reason"] = exc.reason
     except Exception as exc:
@@ -92,6 +111,11 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     inspect = sub.add_parser("inspect")
     inspect.add_argument("--project", required=True)
+    status = sub.add_parser("status")
+    status.add_argument("--project", required=True)
+    resume = sub.add_parser("resume")
+    resume.add_argument("--run-id", required=True)
+    resume.add_argument("--project", required=True)
     sub.add_parser("prove-adapter")
     purge = sub.add_parser("purge")
     purge.add_argument("--execute", action="store_true")
@@ -109,6 +133,13 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "inspect":
         print(json.dumps(inspect_cmd(args.project), indent=2))
         return 0
+    if args.command == "status":
+        print(json.dumps(status_cmd(args.project), indent=2))
+        return 0
+    if args.command == "resume":
+        result = run_project(args.project, mode="incremental", live=True, run_id=args.run_id)
+        print(json.dumps(result, indent=2, default=str))
+        return 0 if str(result.get("status", "")).startswith("success") else 1
     if args.command == "prove-adapter":
         print(json.dumps(prove_adapter(), indent=2))
         return 0

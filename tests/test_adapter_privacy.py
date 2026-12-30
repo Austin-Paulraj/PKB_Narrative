@@ -23,6 +23,13 @@ def test_adapter_flags_closed():
     assert adapter.yolo is False
 
 
+def test_adapter_ask_does_not_put_prompt_on_argv():
+    source = Path(__file__).resolve().parents[1].joinpath("shared", "cursor_llm.py").read_text(encoding="utf-8")
+    assert "communicate(input=prompt" in source or "input=prompt" in source
+    assert '"auto",\n            prompt,' not in source
+    assert 'API_KEY_ENV = "CURSOR_API_KEY"' in source
+
+
 def test_gitignore_covers_runtime():
     text = Path(__file__).resolve().parents[1].joinpath(".gitignore").read_text(encoding="utf-8")
     for needle in ("runtime/", "data/", "views/", "config/projects.local.json"):

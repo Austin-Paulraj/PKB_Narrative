@@ -1,0 +1,35 @@
+{
+  "source_version_id": "SRC-017_9c72b1ab648cbac3",
+  "operations": [
+    {
+      "operation": "EXTEND_ITEM",
+      "target_item_id": "KI-003",
+      "statement": "The project has a recorded local stale-payload failure after a schema-field addition; the root cause and fix remain unverified.",
+      "detail_patch": {
+        "observations_and_results": [
+          "A local cache-read test returned a stale payload after an additive schema change."
+        ],
+        "limitations_and_unknowns": [
+          "The root cause and correctness of any proposed remedy have not been established."
+        ]
+      },
+      "evidence_ids": [
+        "EV-017"
+      ],
+      "history_change_ids": [
+        "H-017"
+      ],
+      "reason": "The local test extends the existing cache-invalidation question rather than creating a new informational entity."
+    }
+  ],
+  "overview_patch": {
+    "replace_summary": null,
+    "supporting_evidence_ids": [],
+    "reason": ""
+  },
+  "unresolved_integration_questions": [],
+  "consumed_document_group_keys": [
+    "local_group_cache_read"
+  ],
+  "coverage_note": "One local test source version inspected; other code and production tests were not inspected in this operation."
+}

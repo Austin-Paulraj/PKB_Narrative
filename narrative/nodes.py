@@ -20,19 +20,66 @@ from narrative.policy import (
 )
 from narrative.render import content_hash, render_index, render_topic
 from narrative.schemas import CHANGE_TYPES, parse_node
-from narrative.storage import ProjectStore, write_json
+from narrative.storage import ProjectStore, empty_project_context, read_jsonl, write_json
+
+
+def read_jsonl_safe(path):
+    return read_jsonl(path)
 from shared.hashing import sha256_file, sha256_text
+from shared.json_schema import validate_instance
 from shared.privacy import within_root
 
 PROMPT_FILES = {
     "shared": "shared_context_v2.md",
+    "shared_addendum": "shared_context_v2_2_addendum.md",
     "N2": "reference_triage_v2.md",
-    "N4": "extract_evidence_v2.md",
-    "N5": "compare_history_v2.md",
+    "N4": "n4_prompt_v2_2.md",
+    "N5": "n5_prompt_v2_2.md",
+    "N5b": "n5b_prompt_v2_2.md",
     "N6": "curate_topics_v2.md",
+    "N6_addendum": "n6_input_v2_2_addendum.md",
     "N7": "synthesize_narrative_v2.md",
+    "N7_addendum": "n7_input_v2_2_addendum.md",
     "N7R": "revise_narrative_v2.md",
     "N8": "validate_narrative_v2.md",
+    "N8_addendum": "n8_validation_v2_2_addendum.md",
+}
+
+DETAIL_KEYS = (
+    "question_or_objective",
+    "motivation_and_constraints",
+    "mechanism_or_method",
+    "inputs_and_outputs",
+    "assumptions_and_parameters",
+    "decisions_and_alternatives",
+    "implementation_artifacts",
+    "observations_and_results",
+    "limitations_and_unknowns",
+    "other_grounded_details",
+)
+
+DETAIL_KEY_ALIASES = {
+    "question_and_motivation": "motivation_and_constraints",
+    "constraints": "motivation_and_constraints",
+    "limitations": "limitations_and_unknowns",
+    "context_and_provenance": "other_grounded_details",
+    "question": "question_or_objective",
+    "motivation": "motivation_and_constraints",
+}
+
+N5B_OPERATION_KEYS = {
+    "operation",
+    "target_item_id",
+    "provisional_item_key",
+    "facet",
+    "subject_key",
+    "statement",
+    "detail_patch",
+    "evidence_ids",
+    "history_change_ids",
+    "related_item_ids",
+    "reason",
+    "relationship_type",
 }
 
 
@@ -171,10 +218,22 @@ def n1_select(config: ProjectConfig, store: ProjectStore, mode: str) -> dict:
         if status != "unchanged":
             changed.append(row)
     last_ok = state.get("last_successful_run_id")
-    no_change = bool(last_ok) and not changed and mode != "initial_backfill"
+    signatures = state.get("processing_signatures") or {}
+    contract = contract_signature(config.vault)
+    pending = []
+    for row in entries:
+        digest = row.get("current_hash")
+        if not digest:
+            continue
+        expected = processing_signature(digest, config.vault)
+        if signatures.get(row["path"]) != expected or row["status"] != "unchanged":
+            pending.append(row)
+    no_change = bool(last_ok) and not pending and mode != "initial_backfill"
     if mode == "initial_backfill" and not last_ok:
-        changed = [row for row in entries if row.get("current_hash")]
+        pending = [row for row in entries if row.get("current_hash")]
         no_change = False
+    changed = pending
+    _ = contract
     return {
         "run_scope": {
             "project_id": config.project_id,
@@ -307,6 +366,12 @@ def _resolve_link(config: ProjectConfig, source: Path, target: str, link_type: s
     if alt.is_file():
         return alt
     return None
+
+
+def n3_gather_one(config: ProjectConfig, store: ProjectStore, entry: dict, n2: dict | None = None) -> dict:
+    fake_n1 = {"changed_entries": [entry], "entry_manifest": [entry], "holds": []}
+    # One queued file per N3 call. FOLLOW targets are enqueued separately.
+    return n3_gather(config, store, fake_n1, {"decisions": []})
 
 
 def n3_gather(config: ProjectConfig, store: ProjectStore, n1: dict, n2: dict) -> dict:
@@ -469,110 +534,496 @@ def _passages(text: str, source_id: str, version_id: str) -> list[dict]:
 
 def _node_prompt(vault: Path, node_id: str) -> str:
     shared = prompt_text(vault, PROMPT_FILES["shared"])
+    addendum = prompt_text(vault, PROMPT_FILES["shared_addendum"])
     node = prompt_text(vault, PROMPT_FILES[node_id])
-    return shared + "\n\n" + node + "\n\nReturn only one JSON object.\n"
+    extra = ""
+    extra_key = f"{node_id}_addendum"
+    if extra_key in PROMPT_FILES:
+        extra = "\n\n" + prompt_text(vault, PROMPT_FILES[extra_key])
+    return shared + "\n\n" + addendum + "\n\n" + node + extra + "\n\nReturn only one JSON object.\n"
+
+
+def contract_signature(vault: Path) -> str:
+    hashes = prompt_hashes(vault)
+    schema_dir = vault / "schemas"
+    for name in sorted(path.name for path in schema_dir.glob("*.schema.json")) if schema_dir.is_dir() else []:
+        hashes[name] = "sha256:" + sha256_file(schema_dir / name)
+    return sha256_text(json.dumps(hashes, sort_keys=True))
+
+
+def processing_signature(content_hash: str, vault: Path) -> str:
+    return sha256_text(content_hash + "|" + contract_signature(vault))
 
 
 def n4_extract(config: ProjectConfig, store: ProjectStore, n3: dict, responder) -> dict:
     if responder is None:
         raise RuntimeError("responder_required")
-    envelope = {
+    if len(n3.get("records") or []) != 1:
+        raise ValueError("n4_requires_one_source")
+    record = n3["records"][0]
+    prompt = _node_prompt(config.vault, "N4")
+    source_envelope = {
         "node_id": "N4",
         "project_id": config.project_id,
+        "target_source_version_id": record["source_version_id"],
+        "target_passage_ids": [item["passage_id"] for item in record["available_passages"]],
         "source_manifest": [
             {k: v for k, v in record.items() if k != "text"} | {"available_passages": record["available_passages"]}
-            for record in n3["records"]
         ],
     }
-    raw = responder.complete_json("N4", _node_prompt(config.vault, "N4"), envelope)
-    parsed = parse_node("N4", raw)
+    raw = responder.complete_json("N4", prompt, source_envelope)
+    validate_instance("n4_evidence_response_v2_2", raw, config.vault)
     by_passage = {item["passage_id"]: item for item in n3["passages"]}
-    by_version = {record["source_version_id"]: record for record in n3["records"]}
     accepted = []
     rejected = []
     state = store.state()
     next_ev = int(state.get("next_evidence_n") or 1)
     existing = {(item["quote"], item["source_version_id"], item["text"]): item for item in store.evidence()}
-    for claim in parsed.claims:
-        passage = by_passage.get(claim.passage_id)
-        version = by_version.get(claim.source_version_id)
+    for claim in raw.get("claims") or []:
+        passage = by_passage.get(claim.get("passage_id"))
         reason = None
-        if passage is None or version is None:
+        if passage is None:
             reason = "unknown_source_or_passage"
-        elif claim.source_id != version["source_id"]:
+        elif claim.get("source_id") != record["source_id"]:
             reason = "source_id_mismatch"
-        elif not quote_in_text(claim.quote, version["text"]):
+        elif claim.get("source_version_id") != record["source_version_id"]:
+            reason = "source_version_mismatch"
+        elif not quote_in_text(claim.get("quote") or "", record["text"]):
             reason = "quote_not_in_source"
-        elif not status_ok(claim.status):
+        elif not status_ok(claim.get("status") or ""):
             reason = "bad_status"
-        elif not privacy_ok(claim.privacy):
+        elif not privacy_ok(claim.get("privacy") or ""):
             reason = "bad_privacy"
-        elif not origin_ok(claim.origin):
+        elif not origin_ok(claim.get("origin") or ""):
             reason = "bad_origin"
-        elif not attribution_ok(claim.attribution):
+        elif not attribution_ok(claim.get("attribution") or ""):
             reason = "bad_attribution"
-        elif not evidence_type_ok(claim.evidence_type):
+        elif not evidence_type_ok(claim.get("evidence_type") or ""):
             reason = "bad_evidence_type"
         if reason:
-            rejected.append({"event_key": claim.event_key, "reason": reason})
+            rejected.append({"event_key": claim.get("event_key"), "reason": reason})
             continue
-        key = (claim.quote, claim.source_version_id, claim.text)
+        key = (claim["quote"], claim["source_version_id"], claim["text"])
         if key in existing:
             accepted.append(existing[key])
             continue
         evidence_id = f"ev_{next_ev:03d}"
         next_ev += 1
-        event = claim.model_dump()
+        event = dict(claim)
         event.update(
             {
                 "evidence_id": evidence_id,
-                "quote_locator": claim.source_locator,
-                "quote_sha256": "sha256:" + sha256_text(claim.quote),
-                "resolved_uri": version["resolved_uri"],
+                "quote_locator": claim.get("source_locator"),
+                "quote_sha256": "sha256:" + sha256_text(claim["quote"]),
+                "resolved_uri": record["resolved_uri"],
             }
         )
         accepted.append(event)
         existing[key] = event
+    store.stage_evidence(accepted)
+    coverage = raw.get("coverage") or {}
+    if coverage.get("target_source_version_id") != record["source_version_id"]:
+        raise ValueError("n4_coverage_version_mismatch")
     state["next_evidence_n"] = next_ev
     store.save_state(state)
     return {
         "events": accepted,
         "rejected_candidates": rejected,
-        "unresolved_questions": [item.model_dump() for item in parsed.unresolved_questions],
+        "unresolved_questions": raw.get("unresolved_questions") or [],
+        "extraction_notes": raw.get("extraction_notes") or "",
+        "coverage": coverage,
         "new_events": [item for item in accepted if item["evidence_id"] not in {e["evidence_id"] for e in store.evidence()}],
+        "source_version_id": record["source_version_id"],
     }
 
 
-def n5_compare(config: ProjectConfig, store: ProjectStore, n4: dict, responder) -> dict:
+def n5_compare(config: ProjectConfig, store: ProjectStore, n3: dict, n4: dict, responder, working_context: dict) -> dict:
+    record = n3["records"][0]
     prior = store.evidence()
+    previous_version = None
+    versions = []
+    for source in store.sources().get("sources") or []:
+        if source["source_id"] == record["source_id"]:
+            versions = source.get("versions") or []
+    if len(versions) >= 2:
+        previous_version = versions[-2]["source_version_id"]
     envelope = {
         "node_id": "N5",
+        "target_source_id": record["source_id"],
+        "target_source_version_id": record["source_version_id"],
         "new_events": n4["events"],
         "prior_events": prior,
-        "topics": [
-            {"topic_id": item["topic_id"], "title": item["title"], "central_question": item.get("central_question")}
-            for item in store.topics()
+        "previous_same_source_version_id": previous_version,
+        "project_context_overview": (working_context or {}).get("overview") or {},
+        "knowledge_item_index": [
+            {"item_id": item["item_id"], "subject_key": item["subject_key"], "facet": item["facet"]}
+            for item in (working_context or {}).get("knowledge_items") or []
         ],
     }
     raw = responder.complete_json("N5", _node_prompt(config.vault, "N5"), envelope)
-    parsed = parse_node("N5", raw)
+    raw = normalize_n5_response(raw)
+    try:
+        validate_instance("n5_document_report_response_v2_2", raw, config.vault)
+    except Exception:
+        raw = responder.complete_json(
+            "N5",
+            _node_prompt(config.vault, "N5")
+            + "\nPrevious output failed schema validation. Return one complete JSON object with every required document_report field.\n",
+            envelope,
+        )
+        raw = normalize_n5_response(raw)
+        validate_instance("n5_document_report_response_v2_2", raw, config.vault)
     known_evidence = {item["evidence_id"] for item in n4["events"]} | {item["evidence_id"] for item in prior}
-    known_topics = {item["topic_id"] for item in store.topics()}
-    for change in parsed.changes:
-        if change.change_type not in CHANGE_TYPES:
+    known_keys = {item["event_key"] for item in n4["events"]} | {item.get("event_key") for item in prior}
+    state = store.state()
+    next_hist = int(state.get("next_history_n") or 1)
+    registered_changes = []
+    for change in raw.get("changes") or []:
+        if change.get("change_type") not in CHANGE_TYPES:
             raise ValueError("bad_change_type")
-        if any(eid not in known_evidence for eid in change.evidence_ids):
+        if any(eid not in known_evidence for eid in change.get("evidence_ids") or []):
             raise ValueError("n5_unknown_evidence")
-        if any(tid not in known_topics for tid in change.existing_topic_ids):
-            raise ValueError("n5_unknown_topic")
-    return parsed.model_dump()
+        history_id = f"H-{next_hist:03d}"
+        next_hist += 1
+        registered = dict(change)
+        registered["history_change_id"] = history_id
+        registered_changes.append(registered)
+    for contradiction in raw.get("contradictions") or []:
+        if any(eid not in known_evidence for eid in contradiction.get("evidence_ids") or []):
+            raise ValueError("n5_unknown_evidence")
+    report_body = raw["document_report"]
+    for group in report_body.get("information_groups") or []:
+        if any(eid not in known_evidence for eid in group.get("evidence_ids") or []):
+            raise ValueError("n5_unknown_evidence")
+    persisted = {
+        "schema_version": "2.2-incremental",
+        "identity": {
+            "project_id": config.project_id,
+            "source_id": record["source_id"],
+            "source_version_id": record["source_version_id"],
+            "content_sha256": record["content_sha256"],
+            "source_uri": record["resolved_uri"],
+            "source_modified_at": None,
+            "processed_at": utc_now(),
+            "prompt_versions": {
+                "N4": prompt_hashes(config.vault).get("N4") or "",
+                "N5": prompt_hashes(config.vault).get("N5") or "",
+            },
+        },
+        "document_reading": {
+            "scope_description": report_body["scope_description"],
+            "relation_to_project": report_body["relation_to_project"],
+            "supporting_evidence_ids": report_body["supporting_evidence_ids"],
+            "information_groups": report_body["information_groups"],
+        },
+        "history_analysis": report_body["history_analysis"],
+        "coverage": report_body["coverage"],
+    }
+    validate_instance("document_report_v2_2", persisted, config.vault)
+    state["next_history_n"] = next_hist
+    store.save_state(state)
+    _ = known_keys
+    return {
+        "changes": registered_changes,
+        "unchanged_event_keys": raw.get("unchanged_event_keys") or [],
+        "contradictions": raw.get("contradictions") or [],
+        "unresolved_questions": raw.get("unresolved_questions") or [],
+        "document_report": persisted,
+        "model_document_report": report_body,
+    }
 
 
-def n6_curate(config: ProjectConfig, store: ProjectStore, n4: dict, n5: dict, responder) -> dict:
+def _empty_details() -> dict:
+    return {
+        "question_or_objective": "",
+        "motivation_and_constraints": [],
+        "mechanism_or_method": "",
+        "inputs_and_outputs": [],
+        "assumptions_and_parameters": [],
+        "decisions_and_alternatives": [],
+        "implementation_artifacts": [],
+        "observations_and_results": [],
+        "limitations_and_unknowns": [],
+        "other_grounded_details": [],
+    }
+
+
+def _apply_detail_patch(details: dict, patch: dict | None) -> dict:
+    merged = dict(details or _empty_details())
+    for key, value in (patch or {}).items():
+        if key not in DETAIL_KEYS:
+            raise ValueError("n5b_unknown_detail_key")
+        if isinstance(value, list):
+            current = list(merged.get(key) or [])
+            for item in value:
+                if item not in current:
+                    current.append(item)
+            merged[key] = current
+        else:
+            merged[key] = value
+    for key in DETAIL_KEYS:
+        merged.setdefault(key, [] if key != "question_or_objective" and key != "mechanism_or_method" else "")
+    return merged
+
+
+def _as_detail_values(value) -> list[str]:
+    if value is None:
+        return []
+    if isinstance(value, list):
+        return [str(item) for item in value if str(item).strip()]
+    text = str(value).strip()
+    return [text] if text else []
+
+
+def _question_text(item) -> str:
+    if isinstance(item, str):
+        return item
+    if isinstance(item, dict):
+        return str(item.get("question") or item.get("text") or json.dumps(item, ensure_ascii=False))
+    return str(item)
+
+
+def normalize_n5_response(payload: dict) -> dict:
+    cleaned = dict(payload)
+    report = dict(cleaned.get("document_report") or {})
+    history = dict(report.get("history_analysis") or {})
+    history["unresolved_questions"] = [_question_text(item) for item in history.get("unresolved_questions") or []]
+    history.setdefault("change_keys", [item.get("change_key") for item in cleaned.get("changes") or [] if item.get("change_key")])
+    history.setdefault("unchanged_event_keys", list(cleaned.get("unchanged_event_keys") or []))
+    history.setdefault("contradiction_keys", [item.get("contradiction_key") for item in cleaned.get("contradictions") or [] if item.get("contradiction_key")])
+    history.setdefault("previous_same_source_version_id", None)
+    history.setdefault("source_version_delta_note", "")
+    report["history_analysis"] = history
+    report.setdefault("scope_description", "Source-version reading assembled from accepted evidence.")
+    report.setdefault("relation_to_project", "Registered project source.")
+    report.setdefault("supporting_evidence_ids", [])
+    report.setdefault("information_groups", [])
+    coverage = dict(report.get("coverage") or {})
+    coverage["important_unknowns"] = [_question_text(item) for item in coverage.get("important_unknowns") or []]
+    coverage["unread_or_held_references"] = [_question_text(item) for item in coverage.get("unread_or_held_references") or []]
+    coverage.setdefault("n4_complete_for_supplied_passages", True)
+    coverage.setdefault("ready_for_accumulation", True)
+    report["coverage"] = coverage
+    groups = []
+    for group in report.get("information_groups") or []:
+        item = dict(group)
+        item["open_questions"] = [_question_text(entry) for entry in item.get("open_questions") or []]
+        groups.append(item)
+    report["information_groups"] = groups
+    cleaned["document_report"] = report
+    return cleaned
+
+
+def normalize_n5b_patch(payload: dict) -> dict:
+    cleaned = dict(payload)
+    operations = []
+    for operation in cleaned.get("operations") or []:
+        item = {key: value for key, value in operation.items() if key in N5B_OPERATION_KEYS}
+        patch = dict(item.get("detail_patch") or {})
+        normalized = {}
+        extras = []
+        for key, value in patch.items():
+            target = key if key in DETAIL_KEYS else DETAIL_KEY_ALIASES.get(key)
+            if target is None:
+                extras.extend(_as_detail_values(value))
+                continue
+            if target in {"question_or_objective", "mechanism_or_method"}:
+                values = _as_detail_values(value)
+                normalized[target] = values[0] if values else ""
+            else:
+                current = list(normalized.get(target) or [])
+                for entry in _as_detail_values(value):
+                    if entry not in current:
+                        current.append(entry)
+                normalized[target] = current
+        if extras:
+            current = list(normalized.get("other_grounded_details") or [])
+            for entry in extras:
+                if entry not in current:
+                    current.append(entry)
+            normalized["other_grounded_details"] = current
+        if normalized:
+            item["detail_patch"] = normalized
+        elif "detail_patch" in item:
+            item["detail_patch"] = {}
+        operations.append(item)
+    cleaned["operations"] = operations
+    return cleaned
+
+
+def n5b_accumulate(
+    config: ProjectConfig,
+    store: ProjectStore,
+    n4: dict,
+    n5: dict,
+    responder,
+    working_context: dict,
+) -> dict:
+    report = n5["document_report"]
+    envelope = {
+        "node_id": "N5b",
+        "project_id": config.project_id,
+        "target_source_id": report["identity"]["source_id"],
+        "target_source_version_id": report["identity"]["source_version_id"],
+        "document_report": report,
+        "evidence": n4["events"],
+        "changes": n5["changes"],
+        "contradictions": n5["contradictions"],
+        "working_context": working_context,
+    }
+    raw = responder.complete_json("N5b", _node_prompt(config.vault, "N5b"), envelope)
+    raw = normalize_n5b_patch(raw)
+    validate_instance("n5b_accumulation_patch_v2_2", raw, config.vault)
+    if raw.get("source_version_id") != report["identity"]["source_version_id"]:
+        raise ValueError("n5b_source_version_mismatch")
+    return apply_n5b_patch(config, store, n4, n5, working_context, raw)
+
+
+def apply_n5b_patch(config: ProjectConfig, store: ProjectStore, n4: dict, n5: dict, working_context: dict, patch: dict) -> dict:
+    context = json.loads(json.dumps(working_context or empty_project_context(config.project_id)))
+    items = {item["item_id"]: item for item in context.get("knowledge_items") or []}
+    known_evidence = {item["evidence_id"] for item in store.evidence()} | {item["evidence_id"] for item in n4["events"]}
+    history_ids = {item["history_change_id"] for item in n5.get("changes") or []} | set(context.get("history_change_ids") or [])
+    group_keys = {group["group_key"] for group in n5["document_report"]["document_reading"].get("information_groups") or []}
+    operations = patch.get("operations") or []
+    if any(item.get("operation") == "NO_OP" for item in operations) and len(operations) != 1:
+        raise ValueError("n5b_noop_must_be_alone")
+    state = store.state()
+    next_item = int(state.get("next_item_n") or 1)
+    next_rel = int(state.get("next_relationship_n") or 1)
+    provisional = {}
+    evidence_by_id = {item["evidence_id"]: item for item in list(store.evidence()) + list(n4["events"])}
+    for operation in operations:
+        kind = operation.get("operation")
+        for eid in operation.get("evidence_ids") or []:
+            if eid not in known_evidence:
+                raise ValueError("n5b_unknown_evidence")
+        for hid in operation.get("history_change_ids") or []:
+            if hid not in history_ids:
+                raise ValueError("n5b_unknown_history")
+        if kind == "NO_OP":
+            continue
+        if kind == "ADD_ITEM":
+            item_id = f"KI-{next_item:03d}"
+            next_item += 1
+            provisional[operation.get("provisional_item_key")] = item_id
+            stages = []
+            for eid in operation.get("evidence_ids") or []:
+                event = evidence_by_id[eid]
+                stages.append({"evidence_id": eid, "status": event["status"], "scope": event.get("claim_scope") or ""})
+            items[item_id] = {
+                "item_id": item_id,
+                "facet": operation.get("facet") or "supporting_record",
+                "subject_key": operation.get("subject_key") or operation.get("statement") or item_id,
+                "current_statement": operation.get("statement") or "",
+                "current_evidence_ids": list(operation.get("evidence_ids") or []),
+                "details": _apply_detail_patch(_empty_details(), operation.get("detail_patch")),
+                "claim_stages": stages,
+                "history_change_ids": list(operation.get("history_change_ids") or []),
+                "source_version_ids": [n5["document_report"]["identity"]["source_version_id"]],
+                "currentness": "current_supported",
+                "related_item_ids": list(operation.get("related_item_ids") or []),
+            }
+            continue
+        target = operation.get("target_item_id")
+        if kind != "ADD_OPEN_QUESTION" and target not in items:
+            raise ValueError("n5b_unknown_item")
+        if kind == "EXTEND_ITEM":
+            item = items[target]
+            if operation.get("statement"):
+                item["current_statement"] = operation["statement"]
+            item["details"] = _apply_detail_patch(item.get("details") or _empty_details(), operation.get("detail_patch"))
+            for eid in operation.get("evidence_ids") or []:
+                if eid not in item["current_evidence_ids"]:
+                    item["current_evidence_ids"].append(eid)
+                event = evidence_by_id[eid]
+                item["claim_stages"].append({"evidence_id": eid, "status": event["status"], "scope": event.get("claim_scope") or ""})
+            version_id = n5["document_report"]["identity"]["source_version_id"]
+            if version_id not in item["source_version_ids"]:
+                item["source_version_ids"].append(version_id)
+            continue
+        if kind == "SUPERSEDE_ITEM":
+            if not operation.get("history_change_ids"):
+                raise ValueError("n5b_supersede_requires_history")
+            items[target]["currentness"] = "historical_superseded"
+            continue
+        if kind == "MARK_CONTESTED":
+            items[target]["currentness"] = "contested"
+            continue
+        if kind == "LINK_ITEMS":
+            rel_type = operation.get("relationship_type")
+            if not rel_type:
+                raise ValueError("n5b_missing_relationship_type")
+            related = operation.get("related_item_ids") or []
+            if not related or any(item_id not in items and item_id not in provisional.values() for item_id in related):
+                raise ValueError("n5b_unknown_item")
+            for other in related:
+                resolved = provisional.get(other, other)
+                rel_id = f"KR-{next_rel:03d}"
+                next_rel += 1
+                context.setdefault("knowledge_relationships", []).append(
+                    {
+                        "relationship_id": rel_id,
+                        "from_item_id": target,
+                        "to_item_id": resolved,
+                        "relationship_type": rel_type,
+                        "evidence_ids": list(operation.get("evidence_ids") or []),
+                        "history_change_ids": list(operation.get("history_change_ids") or []),
+                    }
+                )
+                if resolved not in items[target]["related_item_ids"]:
+                    items[target]["related_item_ids"].append(resolved)
+            continue
+        if kind == "ADD_OPEN_QUESTION":
+            question = operation.get("statement") or ""
+            if question and question not in context["open_questions"]:
+                context["open_questions"].append(question)
+            continue
+        raise ValueError("n5b_unknown_operation")
+    consumed = patch.get("consumed_document_group_keys") or []
+    if any(key not in group_keys for key in consumed) and group_keys:
+        raise ValueError("n5b_unknown_group")
+    overview = patch.get("overview_patch") or {}
+    if overview.get("replace_summary"):
+        for eid in overview.get("supporting_evidence_ids") or []:
+            if eid not in known_evidence:
+                raise ValueError("n5b_unknown_evidence")
+        context["overview"]["summary"] = overview["replace_summary"]
+        context["overview"]["evidence_ids"] = list(overview.get("supporting_evidence_ids") or [])
+    if patch.get("coverage_note"):
+        context["overview"]["coverage_note"] = patch["coverage_note"]
+    version_id = n5["document_report"]["identity"]["source_version_id"]
+    if version_id not in context["processed_source_version_ids"]:
+        context["processed_source_version_ids"].append(version_id)
+    for change in n5.get("changes") or []:
+        hid = change["history_change_id"]
+        if hid not in context["history_change_ids"]:
+            context["history_change_ids"].append(hid)
+    context["knowledge_items"] = list(items.values())
+    context["knowledge_relationships"] = context.get("knowledge_relationships") or []
+    context["context_revision"] = int(context.get("context_revision") or 0) + 1
+    context.setdefault("integration_history", []).append(f"{version_id}:{context['context_revision']}")
+    validate_instance("project_context_v2_2", context, config.vault)
+    state["next_item_n"] = next_item
+    state["next_relationship_n"] = next_rel
+    store.save_state(state)
+    return {"patch": patch, "working_context": context}
+
+
+def n6_curate(config: ProjectConfig, store: ProjectStore, n4: dict, n5: dict, responder, working_context: dict | None = None) -> dict:
     envelope = {
         "node_id": "N6",
-        "evidence": n4["events"],
+        "evidence": n4["events"] or store.evidence(),
         "history": n5,
+        "working_project_context": working_context or store.project_context(),
+        "document_reports": [
+            {
+                "source_id": item.get("identity", {}).get("source_id"),
+                "source_version_id": item.get("identity", {}).get("source_version_id"),
+                "scope_description": (item.get("document_reading") or {}).get("scope_description"),
+            }
+            for item in store.list_reports()
+        ],
         "existing_topics": [
             {
                 "topic_id": item["topic_id"],
@@ -586,7 +1037,7 @@ def n6_curate(config: ProjectConfig, store: ProjectStore, n4: dict, n5: dict, re
     raw = responder.complete_json("N6", _node_prompt(config.vault, "N6"), envelope)
     parsed = parse_node("N6", raw)
     known_topics = {item["topic_id"] for item in store.topics()}
-    known_evidence = {item["evidence_id"] for item in n4["events"]} | {item["evidence_id"] for item in store.evidence()}
+    known_evidence = {item["evidence_id"] for item in (n4.get("events") or [])} | {item["evidence_id"] for item in store.evidence()}
     decisions = {item.proposal_key: item for item in parsed.topic_decisions}
     for proposal in parsed.topic_proposals:
         if proposal.proposal_key not in decisions:
@@ -623,15 +1074,16 @@ def n7_synthesize(config: ProjectConfig, store: ProjectStore, n4: dict, n5: dict
     envelope = {
         "node_id": node_id,
         "selected": n6["selected"],
-        "evidence": n4["events"],
+        "evidence": n4["events"] or store.evidence(),
         "history": n5,
+        "working_project_context": store.load_working_context(n6.get("run_id") or "") if n6.get("run_id") else store.project_context(),
         "prior_topics": store.topics(),
         "repair": repair,
     }
     raw = responder.complete_json(node_id, _node_prompt(config.vault, node_id), envelope)
     parsed = parse_node("N7R" if repair else "N7", raw)
     selected_keys = {item["proposal"]["proposal_key"] for item in n6["selected"]}
-    known_evidence = {item["evidence_id"] for item in n4["events"]} | {item["evidence_id"] for item in store.evidence()}
+    known_evidence = {item["evidence_id"] for item in (n4.get("events") or [])} | {item["evidence_id"] for item in store.evidence()}
     for narrative in parsed.narratives:
         if narrative.proposal_key not in selected_keys:
             raise ValueError("n7_unknown_proposal")
@@ -681,7 +1133,14 @@ def n8_validate(config: ProjectConfig, n4: dict, n6: dict, n7: dict, responder, 
             ],
             "summary": "HOLD due to precheck",
         }
-    envelope = {"node_id": "N8", "drafts": n7, "evidence": n4["events"], "selected": n6["selected"], "precheck": precheck}
+    envelope = {
+        "node_id": "N8",
+        "drafts": n7,
+        "evidence": n4.get("events") or [],
+        "selected": n6["selected"],
+        "precheck": precheck,
+        "working_project_context": n6.get("working_project_context"),
+    }
     raw = responder.complete_json("N8", _node_prompt(config.vault, "N8"), envelope)
     parsed = parse_node("N8", raw)
     keys = {item["proposal_key"] for item in n7["narratives"]}
@@ -691,18 +1150,30 @@ def n8_validate(config: ProjectConfig, n4: dict, n6: dict, n7: dict, responder, 
     return parsed.model_dump()
 
 
-def n8_precheck(n3: dict, n4: dict, n7: dict) -> dict:
-    evidence_ids = {item["evidence_id"] for item in n4["events"]}
-    versions = {record["source_version_id"]: record for record in n3["records"]}
-    for event in n4["events"]:
+def n8_precheck(n3: dict, n4: dict, n7: dict, store: ProjectStore | None = None) -> dict:
+    events = list(n4.get("events") or [])
+    if store is not None:
+        known = {item["evidence_id"] for item in events}
+        for item in store.evidence():
+            if item["evidence_id"] not in known:
+                events.append(item)
+    evidence_ids = {item["evidence_id"] for item in events}
+    versions = {record["source_version_id"]: record for record in (n3.get("records") or [])}
+    for event in events:
+        text = None
         record = versions.get(event["source_version_id"])
-        if record is None or event["quote"] not in record["text"]:
+        if record is not None:
+            text = record.get("text")
+        elif store is not None and store.snapshot_path(event["source_version_id"]).is_file():
+            text = store.read_snapshot(event["source_version_id"])
+        if text is None or event["quote"] not in text:
             return {"fatal": True, "reason": "quote_or_version_missing"}
     for narrative in n7.get("narratives") or []:
         for evidence_id in narrative.get("all_evidence_ids") or []:
-            if evidence_id not in evidence_ids and evidence_id not in {e["evidence_id"] for e in n4["events"]}:
+            if evidence_id not in evidence_ids:
                 return {"fatal": True, "reason": "unknown_evidence_id"}
-        if "publication_value" in json.dumps(narrative):
+        blob = json.dumps(narrative).lower()
+        if "publication_value" in blob or "linkedin_potential" in blob:
             return {"fatal": True, "reason": "publication_field"}
     return {"fatal": False, "reason": "ok"}
 
@@ -719,8 +1190,11 @@ def n9_commit(config: ProjectConfig, store: ProjectStore, run_id: str, state_bun
     decisions = {item["proposal_key"]: item for item in n8.get("validation_results") or []}
     selected = {item["proposal"]["proposal_key"]: item for item in n6.get("selected") or []}
     project_state = store.state()
-    existing_evidence_ids = {item["evidence_id"] for item in store.evidence()}
-    new_evidence = [item for item in n4.get("events") or [] if item["evidence_id"] not in existing_evidence_ids]
+    existing_evidence_ids = {item["evidence_id"] for item in read_jsonl_safe(store.root / "evidence.jsonl")}
+    new_evidence = [item for item in store.evidence() if item["evidence_id"] not in existing_evidence_ids]
+    for item in n4.get("events") or []:
+        if item["evidence_id"] not in existing_evidence_ids and item["evidence_id"] not in {row["evidence_id"] for row in new_evidence}:
+            new_evidence.append(item)
     json_files = {}
     text_files = {}
     pending = list(n6.get("pending") or [])
@@ -799,7 +1273,7 @@ def n9_commit(config: ProjectConfig, store: ProjectStore, run_id: str, state_bun
                     "revision_id": revision_id,
                     "run_id": run_id,
                     "recorded_at": observed,
-                    "change_summary": n5.get("project_summary_update") or selected_item["decision"]["reason"],
+                    "change_summary": selected_item["decision"]["reason"],
                     "n6_decision": action,
                     "n6_proposal_key": proposal_key,
                     "evidence_ids_added": narrative.get("all_evidence_ids") or [],
@@ -854,10 +1328,17 @@ def n9_commit(config: ProjectConfig, store: ProjectStore, run_id: str, state_bun
     json_files["history/" + run_id + ".json"] = {"n5": n5, "n6": n6, "n8": n8}
     json_files["pending/" + run_id + ".json"] = {"pending": pending, "held": held}
     source_index = dict(project_state.get("source_index") or {})
+    signatures = dict(project_state.get("processing_signatures") or {})
     for entry in state_bundle["n1"].get("entry_manifest") or []:
         if entry.get("current_hash"):
             source_index[entry["path"]] = entry["current_hash"]
+            signatures[entry["path"]] = processing_signature(entry["current_hash"], config.vault)
     project_state["source_index"] = source_index
+    project_state["processing_signatures"] = signatures
+    project_state["intermediate_schema_version"] = "2.2-incremental"
+    working = state_bundle.get("working_context")
+    if working:
+        json_files["project_context.json"] = working
     result = "success_changed" if changed_topics else "success_no_changes"
     if held and not changed_topics:
         result = "needs_human_review"

@@ -13,6 +13,7 @@ ALLOW_PREFIXES = (
     "narrative/",
     "shared/",
     "prompts/",
+    "schemas/",
     "tests/",
     "scripts/",
     "config/",

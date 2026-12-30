@@ -1,0 +1,78 @@
+{
+  "schema_version": "2.2-incremental",
+  "identity": {
+    "project_id": "DEMO_PROJECT",
+    "source_id": "SRC-017",
+    "source_version_id": "SRC-017_9c72b1ab648cbac3",
+    "content_sha256": "sha256:9c72b1ab648cbac3357c9a26fe67e744f2eafdf0243c6f6409f3bbb7ff24c9ef",
+    "source_uri": "tests/cache_schema.md",
+    "source_modified_at": "2026-12-28T10:30:00Z",
+    "processed_at": "2026-12-30T11:00:00Z",
+    "prompt_versions": {
+      "N4": "n4_extract_one_source_v2_2",
+      "N5": "n5_document_report_v2_2"
+    }
+  },
+  "document_reading": {
+    "scope_description": "A local test observation about cache correctness after an additive schema change.",
+    "relation_to_project": "Provides concrete test evidence for a previously proposed cache invalidation decision.",
+    "supporting_evidence_ids": [
+      "EV-017"
+    ],
+    "information_groups": [
+      {
+        "group_key": "local_group_cache_read",
+        "label": "Cache invalidation after schema change",
+        "facet": "experiment_or_test",
+        "summary": "The source records a local stale-payload observation after an additive schema-field change; it does not establish the root cause or a fix.",
+        "question_or_objective": "Does the cache continue to return current payloads when fields are added?",
+        "context_and_constraints": [
+          "Earlier design assumed TTL-only expiry was sufficient, as recorded in separate prior evidence."
+        ],
+        "method_or_mechanism": "A local cache-read test checked the behavior after a schema field was added.",
+        "inputs_and_outputs": [
+          "Input: changed schema and previously cached payload",
+          "Observed output: stale cached payload"
+        ],
+        "decision_and_rationale": "",
+        "conditions_and_parameters": [
+          "Local test; exact cache TTL is not stated in the new log"
+        ],
+        "artifacts_and_observations": [
+          "tests/cache_schema.md records the stale read"
+        ],
+        "outcomes_and_status_limits": [
+          "Observed stale read: tested local observation",
+          "Root cause: unresolved",
+          "Fix: not evidenced"
+        ],
+        "open_questions": [
+          "Which invalidation condition caused the stale read?"
+        ],
+        "evidence_ids": [
+          "EV-017"
+        ]
+      }
+    ]
+  },
+  "history_analysis": {
+    "change_keys": [
+      "chg_cache_failure"
+    ],
+    "unchanged_event_keys": [],
+    "contradiction_keys": [],
+    "unresolved_questions": [
+      "The cause and suitable correction are not established."
+    ],
+    "previous_same_source_version_id": null,
+    "source_version_delta_note": "First inspected version of this particular test document in this fictional fixture."
+  },
+  "coverage": {
+    "n4_complete_for_supplied_passages": true,
+    "unread_or_held_references": [],
+    "important_unknowns": [
+      "Cache-key implementation and root cause not inspected"
+    ],
+    "ready_for_accumulation": true
+  }
+}

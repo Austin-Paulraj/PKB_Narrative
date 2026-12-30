@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pkb-narrative:v2.2:n4_evidence_response_v2_2.schema",
+  "type": "object",
+  "properties": {
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event_key": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "source_version_id": {
+            "type": "string"
+          },
+          "source_locator": {
+            "type": "string"
+          },
+          "passage_id": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "local_project_record",
+              "local_code",
+              "local_test_or_result",
+              "local_user_interpretation",
+              "third_party_reference",
+              "derived_summary"
+            ]
+          },
+          "document_type": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "time_or_version": {
+            "type": "string"
+          },
+          "claim_scope": {
+            "type": "string"
+          },
+          "attribution": {
+            "type": "string",
+            "enum": [
+              "local_intent",
+              "local_observation",
+              "local_interpretation",
+              "third_party_source",
+              "user_correction"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "proposed",
+              "researched",
+              "prototyped",
+              "implemented",
+              "tested",
+              "validated"
+            ]
+          },
+          "asserted_stage_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status_basis": {
+            "type": "string"
+          },
+          "privacy": {
+            "type": "string",
+            "enum": [
+              "internal",
+              "restricted",
+              "unknown"
+            ]
+          },
+          "evidence_type": {
+            "type": "string",
+            "enum": [
+              "research_question",
+              "method",
+              "design_decision",
+              "technical_constraint",
+              "implementation",
+              "test_observation",
+              "failure",
+              "negative_result",
+              "assumption",
+              "external_research_result",
+              "correction",
+              "supporting_configuration"
+            ]
+          },
+          "problem_or_question": {
+            "type": "string"
+          },
+          "technical_details": {
+            "type": "string"
+          },
+          "reasoning": {
+            "type": "string"
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "methods": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "alternatives": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "related_claim_keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence_note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "event_key",
+          "title",
+          "text",
+          "quote",
+          "source_id",
+          "source_version_id",
+          "source_locator",
+          "passage_id",
+          "origin",
+          "document_type",
+          "actor",
+          "time_or_version",
+          "claim_scope",
+          "attribution",
+          "status",
+          "asserted_stage_text",
+          "status_basis",
+          "privacy",
+          "evidence_type",
+          "problem_or_question",
+          "technical_details",
+          "reasoning",
+          "inputs",
+          "outputs",
+          "assumptions",
+          "methods",
+          "alternatives",
+          "observations",
+          "limitations",
+          "related_claim_keys",
+          "confidence_note"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "unresolved_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "related_event_keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "needed_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "consequence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "related_event_keys",
+          "needed_evidence",
+          "consequence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "extraction_notes": {
+      "type": "string"
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "target_source_version_id": {
+          "type": "string"
+        },
+        "processed_passage_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unprocessed_passage_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unprocessed_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "complete_for_supplied_target": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "target_source_version_id",
+        "processed_passage_ids",
+        "unprocessed_passage_ids",
+        "unprocessed_reasons",
+        "complete_for_supplied_target"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "claims",
+    "unresolved_questions",
+    "extraction_notes",
+    "coverage"
+  ],
+  "additionalProperties": false
+}
